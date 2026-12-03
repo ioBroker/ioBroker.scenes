@@ -837,9 +837,16 @@ export class ScenesAdapter extends Adapter {
 
         this.getSetValue(desiredValue)
             .then(desiredValue => {
-                if (!stateObj.id) {
+                const memberId = stateObj.id;
+                if (!memberId) {
                     return;
                 }
+
+                const writeMember = (id: string, value: ioBroker.StateValue): void => {
+                    void this.setForeignStateAsync(id, value, !!stateObj.ackTrue).catch((error: unknown) => {
+                        this.log.warn(`Scene "${sceneId}": failed to write "${id}": ${String(error)}`);
+                    });
+                };
 
                 if (delay) {
                     this.timers[stateObj.id] = this.timers[stateObj.id] || [];
@@ -861,11 +868,11 @@ export class ScenesAdapter extends Adapter {
                                 void this.getForeignState(id, (err, state) => {
                                     // Set new state only if differ from the desired state
                                     if (!state || state.val !== setValue) {
-                                        this.setForeignState(id, setValue, !!stateObj.ackTrue);
+                                        writeMember(id, setValue);
                                     }
                                 });
                             } else {
-                                this.setForeignState(id, setValue, !!stateObj.ackTrue);
+                                writeMember(id, setValue);
                             }
 
                             if (this.timers[id]) {
@@ -895,14 +902,14 @@ export class ScenesAdapter extends Adapter {
                     }
                     // Set the desired state
                     if (stateObj.doNotOverwrite) {
-                        void this.getForeignState(stateObj.id, (err, state) => {
+                        void this.getForeignState(memberId, (err, state) => {
                             // Set new state only if differ from the desired state
                             if (!state || state.val !== desiredValue) {
-                                this.setForeignState(stateObj.id!, desiredValue, !!stateObj.ackTrue);
+                                writeMember(memberId, desiredValue);
                             }
                         });
                     } else {
-                        this.setForeignState(stateObj.id, desiredValue, !!stateObj.ackTrue);
+                        writeMember(memberId, desiredValue);
                     }
                 }
             })
