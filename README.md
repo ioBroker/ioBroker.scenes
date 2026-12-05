@@ -205,7 +205,7 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.6.0 (2026-12-05)
 * (@GermanBluefox) The option "Do not overwrite state if it has the required value" uses the tolerance of the member now, like the value of the scene (#334)
 * (@GermanBluefox) Added the direction of the tolerance: above and below (default), only above or only below the setpoint (#334)
 * (@GermanBluefox) Added the option "Toggle TRUE/FALSE" for the trigger of TRUE: every trigger switches the scene to the opposite value, e.g. for a button that sends only one value (#388)
@@ -233,11 +233,6 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
 * (@GermanBluefox) Updated "@iobroker/testing" to 6.3.1 and removed the direct "mocha" dependency
 * (@GermanBluefox) A running scene can be stopped by writing "stop" into the scene state or with the message "stop". All delayed commands of the scene are cancelled (#42)
 * (@GermanBluefox) Added the name filter (regular expression) for members from categories, e.g., to take only some lamps of a room (#457)
-
-### 5.1.0 (2026-09-03)
-* (@GermanBluefox) Added the option "Only on change" for the triggers, so a state that is written again with the same value does not activate the scene anymore. It is enabled by default and can be switched off for every trigger
-* (@GermanBluefox) The trigger value is now selected from a list if the trigger state is boolean or has "common.states"
-* (@GermanBluefox) Added the loop protection: if a scene is activated too often in a short time, it will be disabled automatically
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

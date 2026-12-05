@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "scenes",
-    "version": "5.5.0",
+    "version": "5.6.0",
     "news": {
+      "5.6.0": {
+        "en": "The option \"Do not overwrite state if it has the required value\" uses the tolerance of the member now, like the value of the scene (#334)\nAdded the direction of the tolerance: above and below (default), only above or only below the setpoint (#334)\nAdded the option \"Toggle TRUE/FALSE\" for the trigger of TRUE: every trigger switches the scene to the opposite value, e.g. for a button that sends only one value (#388)",
+        "de": "Die Option „Status nicht überschreiben, falls nötig“ nutzt jetzt die Toleranz des Mitglieds, wie den Wert der Szene (#334)\nToleranzrichtung hinzugefügt: über und unter (Standard), nur über oder unter dem Sollwert (#334)\nOption „Toggle TRUE/FALSE“ für TRUE hinzugefügt: Jeder Trigger wechselt die Szene auf den Gegenwert, z. B. für eine Taste, die nur einen Wert sendet (#388)",
+        "ru": "Опция «Не перезаписывать состояние, если оно имеет требуемое значение» теперь использует допуск элемента, как и значение сцены (#334)\nДобавлено направление допуска: выше и ниже (по умолчанию), только выше или только ниже заданного значения (#334)\nДобавлена опция «Переключить TRUE/FALSE» для триггера TRUE: каждый триггер переключает сцену на противоположное значение, например, для кнопки, отправляющей только одно значение (#388)",
+        "pt": "A opção “Não sobrescrever o estado se tiver o valor exigido” agora usa a tolerância do membro, como o valor da cena (#334)\nFoi adicionada a direção da tolerância: acima e abaixo (padrão), acima ou abaixo do setpoint (#334)\nAdicionada a opção “Toggle TRUE/FALSE” para o gatilho TRUE: cada gatilho muda a cena para o valor oposto, por exemplo, para um botão que envia só um valor (#388)",
+        "nl": "De optie „De status niet overschrijven als deze de vereiste waarde heeft” maakt nu gebruik van de tolerantie van het lid, zoals de waarde van de scène (#334)\nDe richting van de tolerantie toegevoegd: boven en onder (standaard), alleen boven of alleen onder het instelpunt (#334)\nDe optie „Toggle TRUE/FALSE” toegevoegd voor de trigger van TRUE: elke trigger schakelt de scène naar de tegenovergestelde waarde, bijvoorbeeld voor een knop die slechts één waarde verzendt (#388)",
+        "fr": "L'option « Ne pas remplacer l'état s'il a la valeur requise » utilise désormais la tolérance du membre, comme la valeur de la scène (#334)\nLe sens de la tolérance a été ajouté : en haut et en bas (par défaut), juste au-dessus ou en dessous du point de consigne (#334)\nAjout de l'option « Toggle TRUE/FALSE » pour le déclencheur de TRUE : chaque déclencheur fait passer la scène à la valeur opposée, par exemple pour un bouton qui n'envoie qu'une seule valeur (#388)",
+        "it": "L'opzione «Non sovrascrivere lo stato se ha il valore richiesto» ora usa la tolleranza del membro, come la scena (#334)\nAggiunta la direzione della tolleranza: sopra e sotto (default), solo sopra o sotto il setpoint (#334)\nAggiunta l'opzione «Toggle TRUE/FALSE» per il trigger TRUE: ogni trigger porta la scena al valore opposto, ad esempio un pulsante che invia un solo valore (#388)",
+        "es": "La opción «No sobrescriba el estado si tiene el valor requerido» usa la tolerancia del miembro ahora, como el valor de la escena (#334)\nAñadió la dirección de la tolerancia: por encima y por debajo (por defecto), solo por encima o por debajo del punto de ajuste (#334)\nSe ha añadido la opción «Alternar entre VERDADERO Y FALSO» para activar VERDADERO: cada activación cambia la escena al valor opuesto, por ejemplo, para un botón que solo envía un valor (#388)",
+        "pl": "Opcja „Nie nadpisuj stanu, jeśli ma wymaganą wartość” używa teraz tolerancji członka, podobnie jak wartość sceny (#334)\nDodano kierunek tolerancji: powyżej i poniżej (domyślnie), tylko powyżej lub tylko poniżej zadanej wartości (#334)\nDodano opcję „Toggle TRUE/FALSE” dla wyzwalacza TRUE: każdy wyzwalacz przełącza scenę na wartość przeciwną, np. dla przycisku wysyłającego tylko jedną wartość (#388)",
+        "uk": "Параметр «Не перезаписувати стан, якщо він має необхідне значення» використовує допуск учасника зараз, як значення сцени (#334)\nДодано напрямок допуску: вище і нижче (за замовчуванням), тільки вище або тільки нижче заданої точки (#334)\nДодано опцію «Toggle TRUE/FALSE» для тригера TRUE: кожен тригер перемикає сцену на протилежне значення, наприклад для кнопки, яка надсилає лише одне значення (#388)",
+        "zh-cn": "现在，“如果状态具有所需值，请勿覆盖状态” 选项使用成员的容差，例如场景的值 (#334)\n添加了容差方向：高于和低于（默认），仅高于或仅低于设定点 (#334)\n为 TRUE 的触发器添加了 “切换 TRUE/FALSE” 选项：每个触发器都会将场景切换到相反的值，例如，对于仅发送一个值的按钮 (#388)"
+      },
       "5.5.0": {
         "en": "Added the option to reverse the order and the delays of the members, when the scene is set to FALSE (#446)\nA failed write to a scene member (e.g. an alias without a target) is logged as a warning and does not crash the adapter anymore (#387)\nUpdated packages (`@iobroker/testing` 6.3.4, `@iobroker/legacy-testing` 4.0.2, `@iobroker/type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8 in the web component)\nDependabot also watches `src-webcomponents`",
         "de": "Bei FALSE kann die Reihenfolge und die Wartezeit der Mitglieder umgekehrt werden (#446)\nFehlgeschlagenes Schreiben an ein Szenenmitglied (z. B. Alias ohne Ziel) führt nicht mehr zum Absturz (#387)\nAktualisierte Pakete (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-components` 0.8 in der Webkomponente)\nDependabot schaut auch `src-webcomponents`",
@@ -80,19 +93,6 @@
         "pl": "Adapter wymaga sterownika js- > = 6.0.11 teraz.\nKorekta wirtualnej agregacji grupy dla trybu \"any\"\nDodano \"sum\" jako funkcję wirtualnej grupy",
         "uk": "Адаптер вимагає js-controller >=6.0.11 тепер.\nВиправлено агрегацію віртуальної групи за режим «будь-який»\nДодано функцію віртуальної групи",
         "zh-cn": "适配器需要js控制器 >= 6.0.11 现在.\n更正“ 任意” 模式的虚拟组汇总\n添加“ sum” 作为虚拟组函数"
-      },
-      "5.0.1": {
-        "en": "Updated packages\nAdded widget for \"devices\" adapter\nGUI migrated to React 19 + MUI 9",
-        "de": "Aktualisierte Pakete\nWidget für den Adapter „Geräte“ hinzugefügt\nGUI migriert auf React 19 + MUI 9",
-        "ru": "Обновлены пакеты\nДобавлен виджет для адаптера \"устройства\".\nГрафический интерфейс пользователя переведён на React 19 + MUI 9",
-        "pt": "Pacotes atualizados\nAdicionado widget para o adaptador \"dispositivos\".\nInterface gráfica migrada para React 19 + MUI 9",
-        "nl": "Bijgewerkte pakketten\nWidget toegevoegd voor de \"apparaten\"-adapter\nGUI gemigreerd naar React 19 + MUI 9",
-        "fr": "Paquets mis à jour\nAjout d'un widget pour l'adaptateur « appareils ».\nInterface graphique migrée vers React 19 + MUI 9",
-        "it": "Pacchetti aggiornati\nAggiunto widget per l'adattatore \"dispositivi\".\nInterfaccia grafica migrata a React 19 + MUI 9",
-        "es": "Paquetes actualizados\nSe agregó un widget para el adaptador \"dispositivos\".\nLa interfaz gráfica de usuario se migró a React 19 + MUI 9.",
-        "pl": "Zaktualizowane pakiety\nDodano widget dla adaptera „urządzenia”\nMigracja GUI do React 19 + MUI 9",
-        "uk": "Оновлені пакети\nДодано віджет для адаптера \"пристрої\"\nГрафічний інтерфейс перенесено на React 19 + MUI 9",
-        "zh-cn": "更新包\n为“设备”适配器添加了小部件\nGUI 已迁移至 React 19 + MUI 9"
       }
     },
     "titleLang": {
