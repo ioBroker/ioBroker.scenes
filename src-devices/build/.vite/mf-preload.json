@@ -1,0 +1,19 @@
+{
+  "hostInit": [
+    "assets/Components-D5vx1TrG.js",
+    "assets/hostInit-DjiV8VgV.js",
+    "assets/index-P2Xu9kJm.js",
+    "assets/translations-DdTA7oFV.js",
+    "customDevices.js",
+    "assets/_virtual_mf-localSharedImportMap___mfe_internal__DevicesWidgetScenesSet__mf_owner__1-m6qMmjmF.js",
+    "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__46542586892210__loadShare__shared-CxxWEyG4.js",
+    "assets/defineProperty-D36W847_.js",
+    "assets/helpers-glOtPILy.js",
+    "assets/vite-preload-helper-nldAWQd6.js",
+    "assets/dist-BcBmZfFV.js",
+    "assets/rolldown-runtime-BLXQ4ufn.js",
+    "assets/utils-BALxj9Ef.js"
+  ],
+  "remoteEntries": [],
+  "remoteManifests": []
+}
