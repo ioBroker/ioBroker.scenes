@@ -165,5 +165,11 @@
     "tooltip_user": "Utilisateur",
     "tooltip_value": "Valeur",
     "uncertain": "incertain",
-    "virtual_group_tooltip": "Les groupes virtuels sont la collection d'états et peuvent avoir n'importe quel type de valeurs: nombres, chaînes, etc. Par exemple. vous pouvez créer un groupe virtuel pour contrôler tous les volets du salon. En écrivant 40% dans le groupe virtuel, tous les volets seront définis sur 40%."
+    "virtual_group_tooltip": "Les groupes virtuels sont la collection d'états et peuvent avoir n'importe quel type de valeurs: nombres, chaînes, etc. Par exemple. vous pouvez créer un groupe virtuel pour contrôler tous les volets du salon. En écrivant 40% dans le groupe virtuel, tous les volets seront définis sur 40%.",
+    "Toggle TRUE/FALSE": "Basculer TRUE/FALSE",
+    "toggle_tooltip": "Chaque déclenchement fait passer la scène à la valeur opposée : TRUE si la scène est FALSE ou incertaine, sinon FALSE. Par exemple pour un bouton qui n'envoie qu'une seule valeur. N'utilisez pas la même condition dans le déclencheur pour FALSE.",
+    "tolerance_mode_tooltip": "Sens de la tolérance : au-dessus et au-dessous de la consigne, uniquement au-dessus ou uniquement au-dessous",
+    "tolerance_both": "au-dessus et au-dessous",
+    "tolerance_above": "uniquement au-dessus",
+    "tolerance_below": "uniquement au-dessous"
 }

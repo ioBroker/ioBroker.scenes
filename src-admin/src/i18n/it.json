@@ -165,5 +165,11 @@
     "tooltip_user": "Utente",
     "tooltip_value": "Valore",
     "uncertain": "incerto",
-    "virtual_group_tooltip": "I gruppi virtuali sono la raccolta di stati e possono avere qualsiasi tipo di valore: numeri, stringhe e così via. Per esempio. puoi creare un gruppo virtuale per controllare tutte le persiane in salotto. Scrivendo il 40% nel gruppo virtuale, tutte le persiane saranno impostate sul 40%."
+    "virtual_group_tooltip": "I gruppi virtuali sono la raccolta di stati e possono avere qualsiasi tipo di valore: numeri, stringhe e così via. Per esempio. puoi creare un gruppo virtuale per controllare tutte le persiane in salotto. Scrivendo il 40% nel gruppo virtuale, tutte le persiane saranno impostate sul 40%.",
+    "Toggle TRUE/FALSE": "Alterna TRUE/FALSE",
+    "toggle_tooltip": "Ogni attivazione porta la scena al valore opposto: TRUE se la scena è FALSE o incerta, altrimenti FALSE. Ad esempio per un pulsante che invia un solo valore. Non usare la stessa condizione nel trigger per FALSE.",
+    "tolerance_mode_tooltip": "Direzione della tolleranza: sopra e sotto il setpoint, solo sopra o solo sotto",
+    "tolerance_both": "sopra e sotto",
+    "tolerance_above": "solo sopra",
+    "tolerance_below": "solo sotto"
 }

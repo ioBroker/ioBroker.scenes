@@ -165,5 +165,11 @@
     "tooltip_user": "Do utilizador",
     "tooltip_value": "Valor",
     "uncertain": "incerto",
-    "virtual_group_tooltip": "Grupos virtuais são a coleção de estados e podem ter qualquer tipo de valor: números, seqüências de caracteres e assim por diante. Por exemplo. você pode criar um grupo virtual para controlar todas as persianas na sala de estar. Ao escrever 40% no grupo virtual, todos os obturadores serão configurados para 40%."
+    "virtual_group_tooltip": "Grupos virtuais são a coleção de estados e podem ter qualquer tipo de valor: números, seqüências de caracteres e assim por diante. Por exemplo. você pode criar um grupo virtual para controlar todas as persianas na sala de estar. Ao escrever 40% no grupo virtual, todos os obturadores serão configurados para 40%.",
+    "Toggle TRUE/FALSE": "Alternar TRUE/FALSE",
+    "toggle_tooltip": "Cada acionamento muda a cena para o valor oposto: TRUE se a cena estiver em FALSE ou indefinida, caso contrário FALSE. Por exemplo, para um botão que envia apenas um valor. Não use a mesma condição no trigger para FALSE.",
+    "tolerance_mode_tooltip": "Direção da tolerância: acima e abaixo do ponto de ajuste, apenas acima ou apenas abaixo",
+    "tolerance_both": "acima e abaixo",
+    "tolerance_above": "apenas acima",
+    "tolerance_below": "apenas abaixo"
 }

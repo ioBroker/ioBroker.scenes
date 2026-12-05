@@ -165,5 +165,11 @@
     "tooltip_user": "Gebruiker",
     "tooltip_value": "Waarde",
     "uncertain": "onbekend",
-    "virtual_group_tooltip": "Virtuele groepen zijn de verzameling staten en kunnen elk soort waarden hebben: getallen, tekenreeksen enzovoort. Bijv. u kunt een virtuele groep maken om alle luiken in de woonkamer te bedienen. Door 40% in virtuele groep te schrijven, worden alle luiken ingesteld op 40%."
+    "virtual_group_tooltip": "Virtuele groepen zijn de verzameling staten en kunnen elk soort waarden hebben: getallen, tekenreeksen enzovoort. Bijv. u kunt een virtuele groep maken om alle luiken in de woonkamer te bedienen. Door 40% in virtuele groep te schrijven, worden alle luiken ingesteld op 40%.",
+    "Toggle TRUE/FALSE": "Wisselen TRUE/FALSE",
+    "toggle_tooltip": "Elke trigger zet de scène op de tegenovergestelde waarde: TRUE als de scène FALSE of onbepaald is, anders FALSE. Bijvoorbeeld voor een knop die maar één waarde verstuurt. Gebruik niet dezelfde voorwaarde in de trigger voor FALSE.",
+    "tolerance_mode_tooltip": "Richting van de tolerantie: boven en onder het setpunt, alleen erboven of alleen eronder",
+    "tolerance_both": "erboven en eronder",
+    "tolerance_above": "alleen erboven",
+    "tolerance_below": "alleen eronder"
 }

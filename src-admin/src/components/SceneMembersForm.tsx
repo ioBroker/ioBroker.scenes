@@ -49,13 +49,39 @@ import {
 import { FaFolder as IconFolderClosed, FaFolderOpen as IconFolderOpened } from 'react-icons/fa';
 
 import EnumsSelector from './EnumsSelector';
-import type { SceneEnumsValue, SceneMember } from '../types';
+import type { SceneEnumsValue, SceneMember, ToleranceMode } from '../types';
 
 const TRUE_COLOR = '#90ee90';
 const FALSE_COLOR = '#ff9999';
 const TRUE_DARK_COLOR = '#528952';
 const FALSE_DARK_COLOR = '#774747';
 const UNCERTAIN_COLOR = '#bfb7be';
+
+const TOLERANCE_MODES: ToleranceMode[] = ['both', 'above', 'below'];
+
+/** Sign of the direction of the tolerance, in the tolerance field and in the member list (#334) */
+const TOLERANCE_SIGNS: Record<ToleranceMode, string> = { both: '±', above: '↑', below: '↓' };
+
+/**
+ * Check if the actual value is within the tolerance of the desired value.
+ * The same check as in the adapter (src/lib/compare.ts).
+ *
+ * @param actual actual value of the member
+ * @param desired desired value of the member
+ * @param tolerance allowed difference
+ * @param mode direction of the tolerance, default: both
+ */
+function isInTolerance(actual: number, desired: number, tolerance: number, mode?: ToleranceMode): boolean {
+    const allowed = Math.abs(tolerance);
+    const diff = (actual || 0) - (desired || 0);
+    if (mode === 'above') {
+        return diff >= 0 && diff <= allowed;
+    }
+    if (mode === 'below') {
+        return diff <= 0 && -diff <= allowed;
+    }
+    return Math.abs(diff) <= allowed;
+}
 
 /**
  * Scene states are of type "mixed" (because of the value "uncertain"), but a normal scene is controlled only with true/false.
@@ -262,8 +288,12 @@ const styles: Record<string, any> = {
         minWidth: 140,
     },
     setTolerance: {
-        flex: '1 1 120px',
-        minWidth: 120,
+        flex: '1 1 140px',
+        minWidth: 140,
+    },
+    toleranceMode: {
+        minWidth: 36,
+        marginRight: 4,
     },
     disabled: {
         opacity: 0.3,
@@ -879,6 +909,8 @@ class SceneMembersForm extends React.Component<SceneMembersFormProps, SceneMembe
             labelTolerance = I18n.t('Tolerance by FALSE');
             setValueTolerance = member.setIfFalseTolerance;
         }
+        const toleranceMode: ToleranceMode =
+            (isTrue ? member.setIfTrueToleranceMode : member.setIfFalseToleranceMode) || 'both';
 
         const type = member.id ? this.state.objectTypes[member.id] : member.enums!.type || 'boolean';
 
@@ -1049,7 +1081,7 @@ class SceneMembersForm extends React.Component<SceneMembersFormProps, SceneMembe
                         {!this.state.easy && type !== 'boolean' ? (
                             <TextField
                                 variant="standard"
-                                label={`± ${labelTolerance}`}
+                                label={labelTolerance}
                                 value={
                                     setValueTolerance === undefined || setValueTolerance === null
                                         ? ''
@@ -1062,6 +1094,41 @@ class SceneMembersForm extends React.Component<SceneMembersFormProps, SceneMembe
                                         shrink: true,
                                     },
                                     input: {
+                                        // direction of the tolerance (#334)
+                                        startAdornment: (
+                                            <Select
+                                                variant="standard"
+                                                disableUnderline
+                                                value={toleranceMode}
+                                                title={I18n.t('tolerance_mode_tooltip')}
+                                                style={styles.toleranceMode}
+                                                renderValue={mode => TOLERANCE_SIGNS[mode]}
+                                                onChange={e => {
+                                                    const members: SceneMember[] = JSON.parse(
+                                                        JSON.stringify(this.state.members),
+                                                    );
+                                                    const mode = e.target.value;
+                                                    const field = isTrue
+                                                        ? 'setIfTrueToleranceMode'
+                                                        : 'setIfFalseToleranceMode';
+                                                    if (mode === 'both') {
+                                                        delete members[index][field];
+                                                    } else {
+                                                        members[index][field] = mode;
+                                                    }
+                                                    this.setStateWithParent({ members });
+                                                }}
+                                            >
+                                                {TOLERANCE_MODES.map(mode => (
+                                                    <MenuItem
+                                                        key={mode}
+                                                        value={mode}
+                                                    >
+                                                        {`${TOLERANCE_SIGNS[mode]} ${I18n.t(`tolerance_${mode}`)}`}
+                                                    </MenuItem>
+                                                ))}
+                                            </Select>
+                                        ),
                                         endAdornment: setValueTolerance ? (
                                             <IconButton
                                                 size="small"
@@ -1380,7 +1447,12 @@ class SceneMembersForm extends React.Component<SceneMembersFormProps, SceneMembe
             // TODO if member.setIfTrue.startsWith('{{') => read value from state
             if (
                 member.setIfTrueTolerance &&
-                Math.abs((this.state.states[member.id] as number) - setIfTrue) <= member.setIfTrueTolerance
+                isInTolerance(
+                    Number(this.state.states[member.id]),
+                    setIfTrue,
+                    member.setIfTrueTolerance,
+                    member.setIfTrueToleranceMode,
+                )
             ) {
                 value = (
                     <Box
@@ -1404,7 +1476,12 @@ class SceneMembersForm extends React.Component<SceneMembersFormProps, SceneMembe
             } else if (
                 member.setIfFalse !== undefined &&
                 member.setIfFalseTolerance &&
-                Math.abs((this.state.states[member.id] as number) - setIfFalse) <= member.setIfFalseTolerance
+                isInTolerance(
+                    Number(this.state.states[member.id]),
+                    setIfFalse,
+                    member.setIfFalseTolerance,
+                    member.setIfFalseToleranceMode,
+                )
             ) {
                 value = (
                     <Box
@@ -1472,7 +1549,7 @@ class SceneMembersForm extends React.Component<SceneMembersFormProps, SceneMembe
                 setIfTrue = 'FALSE';
             } else {
                 if (member.setIfTrueTolerance) {
-                    setIfTrue = `${setIfTrue}±${member.setIfTrueTolerance}`;
+                    setIfTrue = `${setIfTrue}${TOLERANCE_SIGNS[member.setIfTrueToleranceMode || 'both']}${member.setIfTrueTolerance}`;
                 } else {
                     setIfTrue = setIfTrue.toString();
                 }
@@ -1497,7 +1574,7 @@ class SceneMembersForm extends React.Component<SceneMembersFormProps, SceneMembe
                 setIfFalse = 'FALSE';
             } else {
                 if (member.setIfFalseTolerance) {
-                    setIfFalse = `${setIfFalse}±${member.setIfFalseTolerance}`;
+                    setIfFalse = `${setIfFalse}${TOLERANCE_SIGNS[member.setIfFalseToleranceMode || 'both']}${member.setIfFalseTolerance}`;
                 } else {
                     setIfFalse = setIfFalse.toString();
                 }

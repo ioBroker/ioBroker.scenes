@@ -165,5 +165,11 @@
     "tooltip_user": "Benutzer",
     "tooltip_value": "Wert",
     "uncertain": "unbestimmt",
-    "virtual_group_tooltip": "Virtuelle Gruppen sind die Sammlung von Zuständen und können beliebige Werte haben: Zahlen, Zeichenfolgen usw. Z.B. Sie können eine virtuelle Gruppe erstellen, um alle Fensterläden im Wohnzimmer zu steuern. Wenn Sie 40% in die virtuelle Gruppe schreiben, werden alle Fensterläden auf 40% gesetzt."
+    "virtual_group_tooltip": "Virtuelle Gruppen sind die Sammlung von Zuständen und können beliebige Werte haben: Zahlen, Zeichenfolgen usw. Z.B. Sie können eine virtuelle Gruppe erstellen, um alle Fensterläden im Wohnzimmer zu steuern. Wenn Sie 40% in die virtuelle Gruppe schreiben, werden alle Fensterläden auf 40% gesetzt.",
+    "Toggle TRUE/FALSE": "Umschalten TRUE/FALSE",
+    "toggle_tooltip": "Jedes Auslösen schaltet die Szene auf den entgegengesetzten Wert: TRUE, wenn die Szene FALSE oder unbestimmt ist, sonst FALSE. Z. B. für einen Taster, der nur einen Wert sendet. Im Auslöser für FALSE nicht dieselbe Bedingung verwenden.",
+    "tolerance_mode_tooltip": "Richtung der Toleranz: über und unter dem Sollwert, nur darüber oder nur darunter",
+    "tolerance_both": "darüber und darunter",
+    "tolerance_above": "nur darüber",
+    "tolerance_below": "nur darunter"
 }

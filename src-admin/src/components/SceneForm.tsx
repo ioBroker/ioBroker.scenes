@@ -524,6 +524,29 @@ class SceneForm extends React.Component<SceneFormProps, SceneFormState> {
                                     />
                                 )}
                             </Grid>
+                            {name === 'onTrue' &&
+                            this.state.native.onFalse.enabled &&
+                            !this.state.native.virtualGroup ? (
+                                <Grid size={{ xs: 12 }}>
+                                    <FormControlLabel
+                                        style={styles.triggerCheckbox}
+                                        title={I18n.t('toggle_tooltip')}
+                                        label={I18n.t('Toggle TRUE/FALSE')}
+                                        control={
+                                            <Checkbox
+                                                checked={!!on.trigger.toggle}
+                                                onChange={e => {
+                                                    const native: SceneConfig = JSON.parse(
+                                                        JSON.stringify(this.state.native),
+                                                    );
+                                                    native.onTrue.trigger.toggle = e.target.checked;
+                                                    this.setStateWithParent({ native });
+                                                }}
+                                            />
+                                        }
+                                    />
+                                </Grid>
+                            ) : null}
                         </Grid>
                     ) : null}
                 </Box>

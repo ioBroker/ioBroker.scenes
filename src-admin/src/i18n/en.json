@@ -165,5 +165,11 @@
     "tooltip_user": "User",
     "tooltip_value": "Value",
     "uncertain": "uncertain",
-    "virtual_group_tooltip": "Virtual groups are the collection of states and can have any kind of values: numbers, strings and so on. E.g. you can create virtual group to control all shutters in living room. By writing 40% into virtual group all shutters will be set to 40%."
+    "virtual_group_tooltip": "Virtual groups are the collection of states and can have any kind of values: numbers, strings and so on. E.g. you can create virtual group to control all shutters in living room. By writing 40% into virtual group all shutters will be set to 40%.",
+    "Toggle TRUE/FALSE": "Toggle TRUE/FALSE",
+    "toggle_tooltip": "Every trigger switches the scene to the opposite value: TRUE if the scene is FALSE or uncertain, otherwise FALSE. E.g., for a button that sends only one value. Do not use the same condition in the trigger for FALSE.",
+    "tolerance_mode_tooltip": "Direction of the tolerance: above and below the setpoint, only above or only below",
+    "tolerance_both": "above and below",
+    "tolerance_above": "only above",
+    "tolerance_below": "only below"
 }

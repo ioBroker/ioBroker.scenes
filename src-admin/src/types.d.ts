@@ -11,9 +11,17 @@ export type SceneTrigger = {
          * Has no effect for the "update" condition.
          */
         onlyOnChange?: boolean;
+        /**
+         * Only for the trigger of TRUE: switch the scene to the opposite of its current value (TRUE <-> FALSE)
+         * instead of activating it. Needs "Set value if false" (onFalse.enabled). Default: false
+         */
+        toggle?: boolean;
     };
     astro?: string | null;
 };
+
+/** Direction of the tolerance: both (default), only above or only below the desired value */
+export type ToleranceMode = 'both' | 'above' | 'below';
 
 interface SceneEnumsValue {
     funcs: string[];
@@ -32,6 +40,10 @@ export type SceneMember = {
     id?: string;
     setIfFalseTolerance?: number | null;
     setIfTrueTolerance?: number | null;
+    /** Direction of the tolerance by FALSE: both (default), only above or only below the desired value */
+    setIfFalseToleranceMode?: ToleranceMode;
+    /** Direction of the tolerance by TRUE: both (default), only above or only below the desired value */
+    setIfTrueToleranceMode?: ToleranceMode;
     stopAllDelays?: boolean;
     enums?: SceneEnumsValue;
     desc?: string | null;

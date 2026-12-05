@@ -95,6 +95,19 @@ Delays can be used in the **group** too, but the states with delay are not parti
 With the option "Reverse order on FALSE" (visible only if "Set value if false" is enabled), the members are switched off in the reverse order: the delays are mirrored, so the member with the largest delay is set first and the members without a delay are set last, with the same gaps between them.
 E.g., members with the delays 0, 1500, 3000 and 5500 ms are set on FALSE after 5500, 4000, 2500 and 0 ms.
 
+With the option "Toggle TRUE/FALSE" of the trigger for TRUE, every trigger switches the **group** to the opposite value: to **true** if it is **false** or **uncertain**, otherwise to **false**.
+So one button that sends only one value (e.g. `1`) can switch the lights on and off. Do not use the same condition in the trigger for FALSE, or the group goes to **true** and directly back to **false**.
+
+## Tolerance
+For number states, a member can have a tolerance (an absolute value, not percent): the member has its desired value if the actual value differs from the setpoint by at most the tolerance.
+The direction of the tolerance can be selected in front of the field:
+- `±` (default) - above and below the setpoint
+- `↑` - only above the setpoint, e.g. setpoint 80 with tolerance 20 accepts 80…100
+- `↓` - only below the setpoint, e.g. setpoint 50 with tolerance 30 accepts 20…50
+
+The tolerance is used for the value of the scene and for the option "Do not overwrite state if it has the required value".
+E.g., a scene "Darken" sets a blind to 80 %, tolerance 20 only above, with "Do not overwrite": a blind at 100 % stays where it is, a blind at 50 % goes to 80 %.
+
 ## Virtual groups
 **Virtual groups** are like virtual channels and like groups, but can have any kind of values: numbers, strings, and so on. 
 You can create a virtual group to control all shutters in the living room. 
@@ -192,6 +205,11 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The option "Do not overwrite state if it has the required value" uses the tolerance of the member now, like the value of the scene (#334)
+* (@GermanBluefox) Added the direction of the tolerance: above and below (default), only above or only below the setpoint (#334)
+* (@GermanBluefox) Added the option "Toggle TRUE/FALSE" for the trigger of TRUE: every trigger switches the scene to the opposite value, e.g. for a button that sends only one value (#388)
+
 ### 5.5.0 (2026-12-05)
 * (@GermanBluefox) Added the option to reverse the order and the delays of the members, when the scene is set to FALSE (#446)
 * (@lizardking) A failed write to a scene member (e.g. an alias without a target) is logged as a warning and does not crash the adapter anymore (#387)

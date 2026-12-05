@@ -42,6 +42,7 @@ States (scene.0.*): to activate a scene, write its state with ack false (no mess
   the members; if they differ, "uncertain" or min, max, avg, sum, any of them (native.aggregation).
 - the string "stop" stops a running scene like the command stop (not a virtual group: it forwards "stop").
 A scene can also run by itself: native.onTrue / native.onFalse with trigger (a state and a condition) or cron.
+With native.onTrue.trigger.toggle, every trigger switches a group to the opposite value (one button for on and off).
 
 How to talk to the user:
 - Find the scene by its name (the objects scene.0.*); name scenes and devices by name, not by ID.

@@ -165,5 +165,11 @@
     "tooltip_user": "Usuario",
     "tooltip_value": "Valor",
     "uncertain": "incierto",
-    "virtual_group_tooltip": "Los grupos virtuales son la colección de estados y pueden tener cualquier tipo de valores: números, cadenas, etc. P.ej. Puede crear un grupo virtual para controlar todas las persianas de la sala de estar. Al escribir 40% en el grupo virtual, todos los obturadores se establecerán en 40%."
+    "virtual_group_tooltip": "Los grupos virtuales son la colección de estados y pueden tener cualquier tipo de valores: números, cadenas, etc. P.ej. Puede crear un grupo virtual para controlar todas las persianas de la sala de estar. Al escribir 40% en el grupo virtual, todos los obturadores se establecerán en 40%.",
+    "Toggle TRUE/FALSE": "Alternar TRUE/FALSE",
+    "toggle_tooltip": "Cada disparo cambia la escena al valor opuesto: TRUE si la escena está en FALSE o indeterminada, si no FALSE. Por ejemplo, para un pulsador que envía un solo valor. No use la misma condición en el disparador para FALSE.",
+    "tolerance_mode_tooltip": "Dirección de la tolerancia: por encima y por debajo del punto de ajuste, solo por encima o solo por debajo",
+    "tolerance_both": "por encima y por debajo",
+    "tolerance_above": "solo por encima",
+    "tolerance_below": "solo por debajo"
 }

@@ -165,5 +165,11 @@
     "tooltip_user": "Użytkownik",
     "tooltip_value": "Wartość",
     "uncertain": "nieznany",
-    "virtual_group_tooltip": "Grupy wirtualne to zbiór stanów i mogą mieć dowolne wartości: liczby, ciągi znaków i tak dalej. Na przykład. możesz utworzyć wirtualną grupę do sterowania wszystkimi okiennicami w salonie. Po zapisaniu 40% w grupie wirtualnej wszystkie żaluzje zostaną ustawione na 40%."
+    "virtual_group_tooltip": "Grupy wirtualne to zbiór stanów i mogą mieć dowolne wartości: liczby, ciągi znaków i tak dalej. Na przykład. możesz utworzyć wirtualną grupę do sterowania wszystkimi okiennicami w salonie. Po zapisaniu 40% w grupie wirtualnej wszystkie żaluzje zostaną ustawione na 40%.",
+    "Toggle TRUE/FALSE": "Przełączaj TRUE/FALSE",
+    "toggle_tooltip": "Każde wyzwolenie przełącza scenę na przeciwną wartość: TRUE, jeśli scena jest FALSE lub nieokreślona, w przeciwnym razie FALSE. Np. dla przycisku, który wysyła tylko jedną wartość. Nie używaj tego samego warunku w triggerze dla FALSE.",
+    "tolerance_mode_tooltip": "Kierunek tolerancji: powyżej i poniżej wartości zadanej, tylko powyżej lub tylko poniżej",
+    "tolerance_both": "powyżej i poniżej",
+    "tolerance_above": "tylko powyżej",
+    "tolerance_below": "tylko poniżej"
 }

@@ -165,5 +165,11 @@
     "tooltip_user": "用户",
     "tooltip_value": "值",
     "uncertain": "未知",
-    "virtual_group_tooltip": "虚拟组是状态的集合，可以具有任何类型的值：数字，字符串等。例如。您可以创建虚拟组来控制客厅中的所有百叶窗。通过将40％写入虚拟组，所有百叶窗将被设置为40％。"
+    "virtual_group_tooltip": "虚拟组是状态的集合，可以具有任何类型的值：数字，字符串等。例如。您可以创建虚拟组来控制客厅中的所有百叶窗。通过将40％写入虚拟组，所有百叶窗将被设置为40％。",
+    "Toggle TRUE/FALSE": "切换 TRUE/FALSE",
+    "toggle_tooltip": "每次触发都会把场景切换为相反的值：场景为 FALSE 或不确定时切换为 TRUE，否则切换为 FALSE。例如用于只发送一个值的按钮。不要在 FALSE 的触发器中使用相同的条件。",
+    "tolerance_mode_tooltip": "公差的方向：高于和低于设定点、仅高于或仅低于",
+    "tolerance_both": "高于和低于",
+    "tolerance_above": "仅高于",
+    "tolerance_below": "仅低于"
 }

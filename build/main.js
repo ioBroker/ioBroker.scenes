@@ -44,6 +44,7 @@ const node_schedule_1 = __importDefault(require("node-schedule"));
 const type_detector_1 = __importStar(require("@iobroker/type-detector"));
 const help_1 = require("./lib/help");
 const delays_1 = require("./lib/delays");
+const compare_1 = require("./lib/compare");
 const NAMES = {
     [type_detector_1.Types.airCondition]: { boolean: 'POWER', number: 'SET' },
     [type_detector_1.Types.blind]: { number: 'SET' },
@@ -64,23 +65,6 @@ const NAMES = {
     [type_detector_1.Types.volume]: { boolean: 'SET' },
     [type_detector_1.Types.volumeGroup]: { boolean: 'SET' },
 };
-/**
- * Convert the strings "true" and "false" (in any case) into booleans.
- * Scene states are of type "mixed", so a member, that controls another scene, can have "TRUE" or "FALSE" as desired value,
- * but the scene state itself is acknowledged with a boolean.
- */
-function normalizeBoolean(value) {
-    if (typeof value === 'string') {
-        const lower = value.trim().toLowerCase();
-        if (lower === 'true') {
-            return true;
-        }
-        if (lower === 'false') {
-            return false;
-        }
-    }
-    return value;
-}
 /**
  * Check if the enum member matches the filter of the enum settings.
  * The filter is a case-insensitive regular expression, that is checked against the ID and all names of the object.
@@ -567,29 +551,16 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                     catch (e) {
                         this.log.warn(`Error while getting True/False states: ${e}`);
                     }
-                    if (setIfTrue !== null && setIfTrue !== undefined) {
-                        if (member.setIfTrueTolerance) {
-                            if (Math.abs((parseFloat(setIfTrue) || 0) -
-                                (parseFloat(member.actual) || 0)) > member.setIfTrueTolerance) {
-                                activeTrue = false;
-                            }
-                        }
-                        else {
-                            if (normalizeBoolean(setIfTrue) != normalizeBoolean(member.actual)) {
-                                activeTrue = false;
-                            }
-                        }
+                    if (setIfTrue !== null &&
+                        setIfTrue !== undefined &&
+                        !(0, compare_1.isValueReached)(setIfTrue, member.actual, member.setIfTrueTolerance, member.setIfTrueToleranceMode)) {
+                        activeTrue = false;
                     }
-                    if (isWithFalse && setIfFalse !== null && setIfFalse !== undefined) {
-                        if (member.setIfFalseTolerance) {
-                            if (Math.abs((parseFloat(setIfFalse) || 0) -
-                                (parseFloat(member.actual) || 0)) > member.setIfFalseTolerance) {
-                                activeFalse = false;
-                            }
-                        }
-                        else if (normalizeBoolean(setIfFalse) != normalizeBoolean(member.actual)) {
-                            activeFalse = false;
-                        }
+                    if (isWithFalse &&
+                        setIfFalse !== null &&
+                        setIfFalse !== undefined &&
+                        !(0, compare_1.isValueReached)(setIfFalse, member.actual, member.setIfFalseTolerance, member.setIfFalseToleranceMode)) {
+                        activeFalse = false;
                     }
                 }
             }
@@ -683,6 +654,8 @@ class ScenesAdapter extends adapter_core_1.Adapter {
             return;
         }
         const trigger = triggerObj.trigger;
+        // With the option "Toggle" (only for the trigger of TRUE), the trigger switches the scene to the opposite value (#388)
+        const activate = () => isTrue && trigger.toggle ? this.toggleScene(sceneId) : this.activateScene(sceneId, isTrue);
         if (trigger.id === stateId) {
             // "update" must react on every write, all other conditions may be limited to real value changes
             if (!isChanged && trigger.condition !== 'update' && trigger.onlyOnChange !== false) {
@@ -696,12 +669,12 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                 case undefined:
                 case '==':
                     if (val == stateVal) {
-                        this.activateScene(sceneId, isTrue);
+                        activate();
                     }
                     break;
                 case '!=':
                     if (val != stateVal) {
-                        this.activateScene(sceneId, isTrue);
+                        activate();
                     }
                     break;
                 case '>':
@@ -709,11 +682,11 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                     aVal = parseFloat(stateVal);
                     if (fVal.toString() == val && stateVal === aVal.toString()) {
                         if (aVal > fVal) {
-                            this.activateScene(sceneId, isTrue);
+                            activate();
                         }
                     }
                     else if (val !== null && val !== undefined && stateVal > val) {
-                        this.activateScene(sceneId, isTrue);
+                        activate();
                     }
                     break;
                 case '<':
@@ -721,11 +694,11 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                     aVal = parseFloat(stateVal);
                     if (fVal.toString() == val && stateVal === aVal.toString()) {
                         if (aVal < fVal) {
-                            this.activateScene(sceneId, isTrue);
+                            activate();
                         }
                     }
                     else if (val !== null && val !== undefined && stateVal < val) {
-                        this.activateScene(sceneId, isTrue);
+                        activate();
                     }
                     break;
                 case '>=':
@@ -733,11 +706,11 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                     aVal = parseFloat(stateVal);
                     if (fVal.toString() == val && stateVal === aVal.toString()) {
                         if (aVal >= fVal) {
-                            this.activateScene(sceneId, isTrue);
+                            activate();
                         }
                     }
                     else if (val !== null && val !== undefined && stateVal >= val) {
-                        this.activateScene(sceneId, isTrue);
+                        activate();
                     }
                     break;
                 case '<=':
@@ -745,15 +718,15 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                     aVal = parseFloat(stateVal);
                     if (fVal.toString() == val && stateVal === aVal.toString()) {
                         if (aVal <= fVal) {
-                            this.activateScene(sceneId, isTrue);
+                            activate();
                         }
                     }
                     else if (val !== null && val !== undefined && stateVal <= val) {
-                        this.activateScene(sceneId, isTrue);
+                        activate();
                     }
                     break;
                 case 'update':
-                    this.activateScene(sceneId, isTrue);
+                    activate();
                     break;
                 default:
                     this.log.error(`Unsupported condition: ${trigger.condition}`);
@@ -808,6 +781,17 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                     this.log.warn(`Scene "${sceneId}": failed to write "${id}": ${String(error)}`);
                 });
             };
+            // "Do not overwrite": the member keeps its value if it already has the desired one,
+            // within the tolerance and its direction like for the state of the scene (#334)
+            const hasDesiredValue = (state, value) => {
+                if (!state || state.val === null || state.val === undefined) {
+                    return false;
+                }
+                if (this.scenes[sceneId]?.native.virtualGroup) {
+                    return state.val === value;
+                }
+                return (0, compare_1.isValueReached)(value, state.val, isTrue ? stateObj.setIfTrueTolerance : stateObj.setIfFalseTolerance, isTrue ? stateObj.setIfTrueToleranceMode : stateObj.setIfFalseToleranceMode);
+            };
             if (delay) {
                 this.timers[memberId] = this.timers[memberId] || [];
                 if (stateObj.stopAllDelays && this.timers[memberId].length) {
@@ -823,7 +807,7 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                     if (stateObj.doNotOverwrite) {
                         void this.getForeignState(id, (err, state) => {
                             // Set new state only if differ from the desired state
-                            if (!state || state.val !== setValue) {
+                            if (!hasDesiredValue(state, setValue)) {
                                 writeMember(id, setValue);
                             }
                         });
@@ -853,7 +837,7 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                 if (stateObj.doNotOverwrite) {
                     void this.getForeignState(memberId, (err, state) => {
                         // Set new state only if differ from the desired state
-                        if (!state || state.val !== desiredValue) {
+                        if (!hasDesiredValue(state, desiredValue)) {
                             writeMember(memberId, desiredValue);
                         }
                     });
@@ -948,6 +932,24 @@ class ScenesAdapter extends adapter_core_1.Adapter {
         delete this.activations[sceneId];
         void this.disableScene(sceneId, `it was activated ${activations.length} times in ${interval} ms. Most likely the scene changes a state, that triggers this scene again`);
         return true;
+    }
+    /**
+     * Activate the scene with the opposite of its current value (#388):
+     * FALSE or "uncertain" goes to TRUE, TRUE goes to FALSE.
+     * Without the values for FALSE ("Set value if false" disabled) and for virtual groups, the scene is only activated.
+     *
+     * @param sceneId ID of the scene
+     */
+    toggleScene(sceneId) {
+        const native = this.scenes[sceneId]?.native;
+        if (!native) {
+            this.log.error(`Unexpected error: Scene "${sceneId}" does not exist!`);
+            return;
+        }
+        const canSwitchOff = !!native.onFalse?.enabled && !native.virtualGroup;
+        const isTrue = !canSwitchOff || this.sceneValue[sceneId]?.val !== true;
+        this.log.debug(`toggleScene: "${sceneId}" is ${this.sceneValue[sceneId]?.val}, set it to ${isTrue}`);
+        this.activateScene(sceneId, isTrue);
     }
     activateScene(sceneId, isTrue) {
         this.log.debug(`activateScene: execute for "${sceneId}" (${isTrue})`);
