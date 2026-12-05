@@ -92,6 +92,9 @@ If you manually switch on one light, the value of the `scene.allLightInBath` wil
 
 Delays can be used in the **group** too, but the states with delay are not participated in calculations of the current value of **group**.
 
+With the option "Reverse order on FALSE" (visible only if "Set value if false" is enabled), the members are switched off in the reverse order: the delays are mirrored, so the member with the largest delay is set first and the members without a delay are set last, with the same gaps between them.
+E.g., members with the delays 0, 1500, 3000 and 5500 ms are set on FALSE after 5500, 4000, 2500 and 0 ms.
+
 ## Virtual groups
 **Virtual groups** are like virtual channels and like groups, but can have any kind of values: numbers, strings, and so on. 
 You can create a virtual group to control all shutters in the living room. 
@@ -189,6 +192,9 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Added the option to reverse the order and the delays of the members, when the scene is set to FALSE (#446)
+
 ### 5.4.0 (2026-11-19)
 * (@GermanBluefox) Added the message "help": a description of all messages and of the scene states for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`

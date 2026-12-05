@@ -43,6 +43,7 @@ const adapter_core_1 = require("@iobroker/adapter-core");
 const node_schedule_1 = __importDefault(require("node-schedule"));
 const type_detector_1 = __importStar(require("@iobroker/type-detector"));
 const help_1 = require("./lib/help");
+const delays_1 = require("./lib/delays");
 const NAMES = {
     [type_detector_1.Types.airCondition]: { boolean: 'POWER', number: 'SET' },
     [type_detector_1.Types.blind]: { number: 'SET' },
@@ -779,7 +780,7 @@ class ScenesAdapter extends adapter_core_1.Adapter {
         return value;
     }
     // Set one state of the scene
-    activateSceneState(sceneId, state, isTrue) {
+    activateSceneState(sceneId, state, isTrue, delay) {
         if (!this.scenes[sceneId]) {
             return this.log.error(`Unexpected error: Scene "${sceneId}" does not exist!`);
         }
@@ -796,18 +797,6 @@ class ScenesAdapter extends adapter_core_1.Adapter {
         if (desiredValue === null || desiredValue === undefined) {
             return this.log.debug(`Ignore in "${sceneId}" the ${state} by ${isTrue}, is defined as NULL.`);
         }
-        // calculate stacked delay
-        let delay = 0;
-        let stacked = false;
-        for (let u = 0; u < state; u++) {
-            if (this.scenes[sceneId].native.members[u].stackNextDelays) {
-                stacked = true;
-            }
-            if (stacked) {
-                delay += this.scenes[sceneId].native.members[u].delay || 0;
-            }
-        }
-        delay += stateObj.delay || 0;
         this.getSetValue(desiredValue)
             .then(desiredValue => {
             if (!stateObj.id) {
@@ -873,25 +862,28 @@ class ScenesAdapter extends adapter_core_1.Adapter {
             .replace(/}}\s*$/, '')}: ${e}`));
     }
     // Set all states of the state with an interval
-    activateSceneStates(sceneId, state, isTrue, interval, callback) {
+    activateSceneStates(sceneId, pos, isTrue, interval, schedule, callback) {
         if (!this.scenes[sceneId]) {
             this.log.error(`Unexpected error: Scene "${sceneId}" does not exist!`);
             return callback();
         }
-        if (!this.scenes[sceneId].native.members[state]) {
+        // index of the member, which is processed at this position
+        let state = schedule.order[pos];
+        if (state === undefined || !this.scenes[sceneId].native.members[state]) {
             return callback();
         }
-        if (!state) {
-            this.activateSceneState(sceneId, state, isTrue);
-            state++;
-            if (!this.scenes[sceneId].native.members[state]) {
+        if (!pos) {
+            this.activateSceneState(sceneId, state, isTrue, schedule.delays[state]);
+            pos++;
+            state = schedule.order[pos];
+            if (state === undefined || !this.scenes[sceneId].native.members[state]) {
                 return callback();
             }
         }
         this.scenesTimeout[`${sceneId}_${state}`] = setTimeout(() => {
             this.scenesTimeout[`${sceneId}_${state}`] = null;
-            this.activateSceneState(sceneId, state, isTrue);
-            this.activateSceneStates(sceneId, state + 1, isTrue, interval, callback);
+            this.activateSceneState(sceneId, state, isTrue, schedule.delays[state]);
+            this.activateSceneStates(sceneId, pos + 1, isTrue, interval, schedule, callback);
         }, interval);
     }
     /**
@@ -962,10 +954,13 @@ class ScenesAdapter extends adapter_core_1.Adapter {
         }
         this.scenes[sceneId].native.burstInterval =
             parseInt(this.scenes[sceneId].native.burstInterval, 10) || 0;
+        const native = this.scenes[sceneId].native;
+        // mirror the delays and the order of the members on FALSE, if desired
+        const schedule = (0, delays_1.getMembersSchedule)(native.members, !isTrue && !!native.onFalse?.enabled && !!native.onFalse.reverseOrder, member => !!native.virtualGroup || (member.setIfFalse !== null && member.setIfFalse !== undefined));
         // all commands must be executed without an interval
         if (!this.scenes[sceneId].native.burstInterval) {
-            for (let state = 0; state < this.scenes[sceneId].native.members.length; state++) {
-                this.activateSceneState(sceneId, state, isTrue);
+            for (const state of schedule.order) {
+                this.activateSceneState(sceneId, state, isTrue, schedule.delays[state]);
             }
             if (!this.scenes[sceneId].native.virtualGroup) {
                 if (this.scenes[sceneId].native.onFalse && this.scenes[sceneId].native.onFalse.enabled) {
@@ -996,7 +991,7 @@ class ScenesAdapter extends adapter_core_1.Adapter {
         }
         else {
             // make some interval between commands
-            this.activateSceneStates(sceneId, 0, isTrue, this.scenes[sceneId].native.burstInterval, () => {
+            this.activateSceneStates(sceneId, 0, isTrue, this.scenes[sceneId].native.burstInterval, schedule, () => {
                 // possible scene was renamed
                 if (!this.scenes[sceneId]) {
                     return;

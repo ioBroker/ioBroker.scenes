@@ -44,7 +44,10 @@ export type SceneMember = {
 
 export type SceneConfig = {
     onTrue: SceneTrigger;
-    onFalse: SceneTrigger;
+    onFalse: SceneTrigger & {
+        /** Mirror the delays and reverse the order of the members, when the scene is set to FALSE. Default: false */
+        reverseOrder?: boolean;
+    };
     easy: boolean;
     burstInterval?: number;
     members: SceneMember[];

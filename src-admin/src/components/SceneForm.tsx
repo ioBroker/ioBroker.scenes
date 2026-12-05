@@ -770,6 +770,24 @@ class SceneForm extends React.Component<SceneFormProps, SceneFormState> {
                                         }
                                     />
                                 ) : null}
+                                {!this.state.native.virtualGroup && this.state.native.onFalse.enabled ? (
+                                    <FormControlLabel
+                                        style={{ paddingTop: 10 }}
+                                        label={I18n.t('Reverse order on FALSE')}
+                                        control={
+                                            <Checkbox
+                                                checked={!!this.state.native.onFalse.reverseOrder}
+                                                onChange={e => {
+                                                    const native: SceneConfig = JSON.parse(
+                                                        JSON.stringify(this.state.native),
+                                                    );
+                                                    native.onFalse.reverseOrder = e.target.checked;
+                                                    this.setStateWithParent({ native });
+                                                }}
+                                            />
+                                        }
+                                    />
+                                ) : null}
                                 {this.state.native.virtualGroup && !this.state.native.easy ? (
                                     <FormControl
                                         fullWidth
