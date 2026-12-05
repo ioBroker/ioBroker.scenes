@@ -117,6 +117,10 @@ describe('Reverse order on FALSE (issue #446)', function () {
             adapter.log = { debug() {}, info() {}, warn() {}, error() {} };
             written = [];
             adapter.setForeignState = (id, val, ack) => written.push({ id, val, ack: !!ack });
+            // the members are written with setForeignStateAsync (#572)
+            adapter.setForeignStateAsync = async (id, val, ack) => {
+                written.push({ id, val, ack: !!ack });
+            };
         });
 
         it('writes the members in reverse order on FALSE', async function () {

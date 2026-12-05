@@ -41,3 +41,4 @@ function getMembersSchedule(members, reverse, isWritten) {
         order: [...order.filter(i => delays[i]), ...order.filter(i => !delays[i]).reverse()],
     };
 }
+//# sourceMappingURL=delays.js.map

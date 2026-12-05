@@ -799,15 +799,21 @@ class ScenesAdapter extends adapter_core_1.Adapter {
         }
         this.getSetValue(desiredValue)
             .then(desiredValue => {
-            if (!stateObj.id) {
+            const memberId = stateObj.id;
+            if (!memberId) {
                 return;
             }
+            const writeMember = (id, value) => {
+                void this.setForeignStateAsync(id, value, !!stateObj.ackTrue).catch((error) => {
+                    this.log.warn(`Scene "${sceneId}": failed to write "${id}": ${String(error)}`);
+                });
+            };
             if (delay) {
-                this.timers[stateObj.id] = this.timers[stateObj.id] || [];
-                if (stateObj.stopAllDelays && this.timers[stateObj.id].length) {
-                    this.log.debug(`Cancel running timers (${this.timers[stateObj.id].length} for ${stateObj.id}`);
-                    this.timers[stateObj.id].forEach(item => clearTimeout(item.timer));
-                    this.timers[stateObj.id] = [];
+                this.timers[memberId] = this.timers[memberId] || [];
+                if (stateObj.stopAllDelays && this.timers[memberId].length) {
+                    this.log.debug(`Cancel running timers (${this.timers[memberId].length} for ${memberId}`);
+                    this.timers[memberId].forEach(item => clearTimeout(item.timer));
+                    this.timers[memberId] = [];
                 }
                 this.tIndex++;
                 // Start timeout
@@ -818,12 +824,12 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                         void this.getForeignState(id, (err, state) => {
                             // Set new state only if differ from the desired state
                             if (!state || state.val !== setValue) {
-                                this.setForeignState(id, setValue, !!stateObj.ackTrue);
+                                writeMember(id, setValue);
                             }
                         });
                     }
                     else {
-                        this.setForeignState(id, setValue, !!stateObj.ackTrue);
+                        writeMember(id, setValue);
                     }
                     if (this.timers[id]) {
                         // remove timer from the list
@@ -834,26 +840,26 @@ class ScenesAdapter extends adapter_core_1.Adapter {
                             }
                         }
                     }
-                }, delay, stateObj.id, desiredValue, this.tIndex);
-                this.timers[stateObj.id].push({ timer, tIndex: this.tIndex, sceneId });
+                }, delay, memberId, desiredValue, this.tIndex);
+                this.timers[memberId].push({ timer, tIndex: this.tIndex, sceneId });
             }
             else {
-                if (stateObj.stopAllDelays && this.timers[stateObj.id] && this.timers[stateObj.id].length) {
-                    this.log.debug(`Cancel running timers for "${stateObj.id}" (${this.timers[stateObj.id].length})`);
-                    this.timers[stateObj.id].forEach(item => clearTimeout(item.timer));
-                    this.timers[stateObj.id] = [];
+                if (stateObj.stopAllDelays && this.timers[memberId] && this.timers[memberId].length) {
+                    this.log.debug(`Cancel running timers for "${memberId}" (${this.timers[memberId].length})`);
+                    this.timers[memberId].forEach(item => clearTimeout(item.timer));
+                    this.timers[memberId] = [];
                 }
                 // Set the desired state
                 if (stateObj.doNotOverwrite) {
-                    void this.getForeignState(stateObj.id, (err, state) => {
+                    void this.getForeignState(memberId, (err, state) => {
                         // Set new state only if differ from the desired state
                         if (!state || state.val !== desiredValue) {
-                            this.setForeignState(stateObj.id, desiredValue, !!stateObj.ackTrue);
+                            writeMember(memberId, desiredValue);
                         }
                     });
                 }
                 else {
-                    this.setForeignState(stateObj.id, desiredValue, !!stateObj.ackTrue);
+                    writeMember(memberId, desiredValue);
                 }
             }
         })

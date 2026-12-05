@@ -194,6 +194,7 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
 -->
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Added the option to reverse the order and the delays of the members, when the scene is set to FALSE (#446)
+* (@lizardking) A failed write to a scene member (e.g. an alias without a target) is logged as a warning and does not crash the adapter anymore (#387)
 * (@GermanBluefox) Updated packages (`@iobroker/testing` 6.3.4, `@iobroker/legacy-testing` 4.0.2, `@iobroker/type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8 in the web component)
 * (@GermanBluefox) Dependabot also watches `src-webcomponents`
 

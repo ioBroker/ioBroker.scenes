@@ -836,12 +836,12 @@ export class ScenesAdapter extends Adapter {
                 };
 
                 if (delay) {
-                    this.timers[stateObj.id] = this.timers[stateObj.id] || [];
+                    this.timers[memberId] = this.timers[memberId] || [];
 
-                    if (stateObj.stopAllDelays && this.timers[stateObj.id].length) {
-                        this.log.debug(`Cancel running timers (${this.timers[stateObj.id].length} for ${stateObj.id}`);
-                        this.timers[stateObj.id].forEach(item => clearTimeout(item.timer));
-                        this.timers[stateObj.id] = [];
+                    if (stateObj.stopAllDelays && this.timers[memberId].length) {
+                        this.log.debug(`Cancel running timers (${this.timers[memberId].length} for ${memberId}`);
+                        this.timers[memberId].forEach(item => clearTimeout(item.timer));
+                        this.timers[memberId] = [];
                     }
                     this.tIndex++;
 
@@ -873,19 +873,17 @@ export class ScenesAdapter extends Adapter {
                             }
                         },
                         delay,
-                        stateObj.id,
+                        memberId,
                         desiredValue,
                         this.tIndex,
                     );
 
-                    this.timers[stateObj.id].push({ timer, tIndex: this.tIndex, sceneId });
+                    this.timers[memberId].push({ timer, tIndex: this.tIndex, sceneId });
                 } else {
-                    if (stateObj.stopAllDelays && this.timers[stateObj.id] && this.timers[stateObj.id].length) {
-                        this.log.debug(
-                            `Cancel running timers for "${stateObj.id}" (${this.timers[stateObj.id].length})`,
-                        );
-                        this.timers[stateObj.id].forEach(item => clearTimeout(item.timer));
-                        this.timers[stateObj.id] = [];
+                    if (stateObj.stopAllDelays && this.timers[memberId] && this.timers[memberId].length) {
+                        this.log.debug(`Cancel running timers for "${memberId}" (${this.timers[memberId].length})`);
+                        this.timers[memberId].forEach(item => clearTimeout(item.timer));
+                        this.timers[memberId] = [];
                     }
                     // Set the desired state
                     if (stateObj.doNotOverwrite) {
