@@ -1,4 +1,9 @@
 # Older changes
+## 5.0.2 (2026-08-08)
+* (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
+* (@SimonFischer04) Corrected the virtual group aggregation for the "any" mode
+* (@SimonFischer04) Added "sum" as a virtual group function
+
 ## 5.0.1 (2026-08-06)
 * (@GermanBluefox) Updated packages
 * (@GermanBluefox) Added widget for "devices" adapter

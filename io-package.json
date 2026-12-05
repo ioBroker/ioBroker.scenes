@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "scenes",
-    "version": "5.4.0",
+    "version": "5.5.0",
     "news": {
+      "5.5.0": {
+        "en": "Added the option to reverse the order and the delays of the members, when the scene is set to FALSE (#446)\nA failed write to a scene member (e.g. an alias without a target) is logged as a warning and does not crash the adapter anymore (#387)\nUpdated packages (`@iobroker/testing` 6.3.4, `@iobroker/legacy-testing` 4.0.2, `@iobroker/type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8 in the web component)\nDependabot also watches `src-webcomponents`",
+        "de": "Bei FALSE kann die Reihenfolge und die Wartezeit der Mitglieder umgekehrt werden (#446)\nFehlgeschlagenes Schreiben an ein Szenenmitglied (z. B. Alias ohne Ziel) führt nicht mehr zum Absturz (#387)\nAktualisierte Pakete (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-components` 0.8 in der Webkomponente)\nDependabot schaut auch `src-webcomponents`",
+        "ru": "Добавлена возможность отменить порядок и задержки участников, если для сцены установлено значение FALSE (#446)\nНеудачная запись участнику сцены (например, псевдоним без цели) регистрируется как предупреждение и больше не приводит к сбою адаптера (#387)\nОбновленные пакеты (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /детектор типов` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-компоненты` 0.8 в веб-компоненте)\nDependabot также следит за `src-webcomponents`",
+        "pt": "Adicionada a opção de inverter a ordem e os atrasos dos membros quando a cena é FALSA (#446)\nUma falha na gravação de um membro da cena (ex: alias sem alvo) é registrada como aviso e não trava mais o adaptador (#387)\nPacotes atualizados (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-components` 0.8 no componente web)\nDependabot também vê `src-webcomponents`",
+        "nl": "De optie toegevoegd om de volgorde en de vertragingen van de leden om te keren, wanneer de scène is ingesteld op FALSE (#446)\nEen schrijffout naar een lid van de scène (bijvoorbeeld een alias zonder doel) wordt als waarschuwing geregistreerd en de adapter crasht niet meer (#387)\nBijgewerkte pakketten (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-components` 0.8 in de webcomponent)\nDependabot kijkt ook naar `src-webcomponents`",
+        "fr": "Ajout de l'option d'inverser l'ordre et les délais des membres lorsque la scène passe à FALSE (#446)\nUn échec d'écriture sur un membre de la scène (alias sans cible, par exemple) est enregistré et ne plante plus l'adaptateur (#387)\nPackages mis à jour (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-components` 0.8 dans le composant Web)\nDependabot regarde aussi « src-webcomponents »",
+        "it": "Aggiunta l'opzione per invertire l'ordine e i ritardi dei membri, se la scena è FALSE (#446)\nUn errore di scrittura su un membro della scena (alias senza target) è un avviso e non blocca più l'adattatore (#387)\nPacchetti aggiornati (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-components` 0.8 nel componente web)\nDependabot guarda anche `src-webcomponents`",
+        "es": "Se ha añadido la opción de invertir el orden y los retrasos de los miembros, cuando la escena es FALSA (#446)\nUn error al escribir a un miembro de la escena (p. ej., un alias sin objetivo) se registra como aviso y ya no bloquea el adaptador (#387)\nPaquetes actualizados (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-components` 0.8 en el componente web)\nEl Dependabot también ve `src-webcomponents`",
+        "pl": "Dodano opcję odwrócenia kolejności i opóźnień członków, gdy scena jest ustawiona na FALSE (#446)\nNieudany zapis do elementu sceny (np. alias bez celu) jest rejestrowany jako ostrzeżenie i nie powoduje awarii adaptera (#387)\nZaktualizowane pakiety (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /typedetector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-components` 0.8 w komponencie sieciowym)\nDependabot ogląda również `src-webcomponents`",
+        "uk": "Додана можливість змінити порядок і затримки учасників, коли сцена встановлена на FALSE (#446)\nНевдалий запис до учасника сцени (наприклад, псевдонім без цілі) реєструється як попередження і більше не призводить до аварійного завершення роботи адаптера (#387)\nОновлені пакети (`@iobroker /testing` 6.3.4, `@iobroker /legacy-testing` 4.0.2, `@iobroker /детектор типу` 6.2.0, MUI 9.6, vite 8.4, `@iobroker /web-компоненти` 0.8 у веб-компоненті)\nDependabot також дивиться `src-webcomponents'",
+        "zh-cn": "添加了在场景设置为 FALSE 时反向顺序和成员延迟的选项 (#446)\n对场景成员（例如没有目标的别名）的写入失败会被记录为警告，不会再使适配器崩溃 (#387)\n更新的软件包（`@iobroker /testing` 6.3.4、`@iobroker /legacy-testing` 4.0.2、`@iobroker /类型检测器` 6.2.0、MUI 9.6、vite 8.4、`@iobroker /web-components` 0.8 在 Web 组件中）\nDependabot 还会监视 src-webcomponents"
+      },
       "5.4.0": {
         "en": "Added the message \"help\": a description of all messages and of the scene states for AI agents (e.g. pi-agent), and `common.supportedMessages.help`\nAdded the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`",
         "de": "Nachricht „Hilfe“ hinzugefügt: Beschreibung aller Nachrichten und Szenenstatus für KI-Agenten (z. B. pi-agent) und `common.supportedMessages.Help`\nDie Kurzform der Webkomponenten-Manifeste (Tag, Name, Symbol, Größe) wurde zu `common.WebComponents` hinzugefügt, sodass Hosts wie Aura die Komponenten vor der Adapterinstallation auflisten können; der Build schreibt es mit `iob-web-components sync-io-package`",
@@ -80,19 +93,6 @@
         "pl": "Zaktualizowane pakiety\nDodano widget dla adaptera „urządzenia”\nMigracja GUI do React 19 + MUI 9",
         "uk": "Оновлені пакети\nДодано віджет для адаптера \"пристрої\"\nГрафічний інтерфейс перенесено на React 19 + MUI 9",
         "zh-cn": "更新包\n为“设备”适配器添加了小部件\nGUI 已迁移至 React 19 + MUI 9"
-      },
-      "4.0.4": {
-        "en": "Corrected the selection of multiple IDs in the scene editor",
-        "de": "Die Auswahl mehrerer IDs im Szeneneditor korrigiert",
-        "ru": "Исправлен выбор нескольких идентификаторов в редакторе сцены",
-        "pt": "Corrigido a seleção de vários IDs no editor de cena",
-        "nl": "De selectie van meerdere ID's in de scène-editor gecorrigeerd",
-        "fr": "Correction de la sélection de plusieurs ID dans l'éditeur de scène",
-        "it": "Corretto la selezione di più ID nell'editor della scena",
-        "es": "Corregido la selección de múltiples IDs en el editor de escena",
-        "pl": "Poprawił wybór wielu identyfikatorów w edytorze sceny",
-        "uk": "Виправлено вибір декількох ідентифікаторів у редакторі сцени",
-        "zh-cn": "更正了场景编辑器中选择的多个ID"
       }
     },
     "titleLang": {

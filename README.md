@@ -192,7 +192,7 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.5.0 (2026-12-05)
 * (@GermanBluefox) Added the option to reverse the order and the delays of the members, when the scene is set to FALSE (#446)
 * (@lizardking) A failed write to a scene member (e.g. an alias without a target) is logged as a warning and does not crash the adapter anymore (#387)
 * (@GermanBluefox) Updated packages (`@iobroker/testing` 6.3.4, `@iobroker/legacy-testing` 4.0.2, `@iobroker/type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8 in the web component)
@@ -220,11 +220,6 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
 * (@GermanBluefox) Added the option "Only on change" for the triggers, so a state that is written again with the same value does not activate the scene anymore. It is enabled by default and can be switched off for every trigger
 * (@GermanBluefox) The trigger value is now selected from a list if the trigger state is boolean or has "common.states"
 * (@GermanBluefox) Added the loop protection: if a scene is activated too often in a short time, it will be disabled automatically
-
-### 5.0.2 (2026-08-08)
-* (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
-* (@SimonFischer04) Corrected the virtual group aggregation for the "any" mode
-* (@SimonFischer04) Added "sum" as a virtual group function
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
