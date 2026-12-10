@@ -480,6 +480,34 @@ class ScenesList extends React.Component<ScenesListProps, ScenesListState> {
         );
     }
 
+    componentDidUpdate(prevProps: ScenesListProps): void {
+        if (this.props.selectedSceneId && prevProps.selectedSceneId !== this.props.selectedSceneId) {
+            this.revealScene(this.props.selectedSceneId);
+        }
+    }
+
+    /**
+     * Opens the folders of a scene and scrolls it into view, e.g. when it was selected by a link from admin
+     *
+     * @param sceneId ID of the scene
+     */
+    revealScene(sceneId: string): void {
+        // scene.0.<folder>.<folder>.<name>: the prefixes of the folders
+        const folders = sceneId.split('.').slice(2, -1);
+        const missing = folders
+            .map((_folder, i) => folders.slice(0, i + 1).join('.'))
+            .filter(prefix => !this.state.opened.includes(prefix));
+        const scroll = (): void =>
+            document.getElementById(`scene-item-${sceneId}`)?.scrollIntoView({ block: 'nearest' });
+        if (missing.length) {
+            const opened = [...this.state.opened, ...missing];
+            window.localStorage.setItem('Scenes.opened', JSON.stringify(opened));
+            this.setState({ opened }, scroll);
+        } else {
+            scroll();
+        }
+    }
+
     toggleFolder(folder: SceneFolder): void {
         const opened = [...this.state.opened];
         const pos = opened.indexOf(folder.prefix);
@@ -521,6 +549,7 @@ class ScenesList extends React.Component<ScenesListProps, ScenesListState> {
                     paddingLeft: ROW_PADDING + (this.state.reorder ? level : level - 1) * LEVEL_PADDING,
                 }}
                 key={item._id}
+                id={`scene-item-${item._id}`}
                 selected={selected}
                 sx={Utils.getStyle(
                     this.props.theme,

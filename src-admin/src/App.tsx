@@ -38,6 +38,7 @@ import SceneForm from './components/SceneForm';
 import SceneMembersForm from './components/SceneMembersForm';
 import ExportImportDialog from './components/ExportImportDialog';
 import ScenesList, { type SceneFolder } from './components/ScenesList';
+import { clearSceneLink, onSceneLink, readSceneLink } from './sceneLink';
 
 import enLang from './i18n/en.json';
 import deLang from './i18n/de.json';
@@ -191,6 +192,8 @@ interface AppState extends GenericAppState {
 
 class App extends GenericApp<AppProps, AppState> {
     private confirmCb: null | (() => void) = null;
+    /** Stops listening for links to scenes in the address */
+    private stopSceneLink: (() => void) | null = null;
     constructor(props: AppProps) {
         const extendedProps = { ...props };
         extendedProps.translations = {
@@ -266,11 +269,40 @@ class App extends GenericApp<AppProps, AppState> {
                     .then(instances => {
                         newState.instances = instances.map(item => item._id);
 
-                        this.setState(newState as AppState, () => this.refreshData());
+                        this.setState(newState as AppState, () =>
+                            this.refreshData()
+                                .then(() => {
+                                    // a link from admin, e.g. from the tab "Usage" of an object
+                                    this.openSceneLink(readSceneLink());
+                                    this.stopSceneLink ||= onSceneLink(sceneId => this.openSceneLink(sceneId));
+                                })
+                                .catch(e => this.showError(e)),
+                        );
                     })
                     .then(() => this.socket.subscribeObject('scene.0.*', this.onObjectChange));
             })
             .catch(e => this.showError(e));
+    }
+
+    componentWillUnmount(): void {
+        this.stopSceneLink?.();
+        this.stopSceneLink = null;
+        super.componentWillUnmount();
+    }
+
+    /**
+     * Selects the scene of a link (e.g. from the tab "Usage" of an object in admin) and removes the link from the address
+     *
+     * @param sceneId ID of the linked scene
+     */
+    openSceneLink(sceneId: string | null): void {
+        if (!sceneId) {
+            return;
+        }
+        clearSceneLink();
+        if (this.state.scenes[sceneId]) {
+            this.changeSelectedScene(sceneId).catch(e => this.showError(e));
+        }
     }
 
     onObjectChange = (id: string, obj: ioBroker.Object | null | undefined): void => {
@@ -483,7 +515,8 @@ class App extends GenericApp<AppProps, AppState> {
             });
         }
 
-        this.setState(newState as AppState);
+        // resolve after the new scenes are in this.state: the callers select a scene of them
+        await new Promise<void>(resolve => this.setState(newState as AppState, () => resolve()));
     }
 
     addFolder(parentFolder: SceneFolder, id: string): void {

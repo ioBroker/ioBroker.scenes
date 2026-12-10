@@ -20,10 +20,10 @@ describe('Message "help"', function () {
         assert.deepEqual([...names].sort(), [...new Set(commandsOfMain())].sort());
     });
 
-    it('marks only "help" as read-only', function () {
+    it('marks only "help" and "getStateUsages" as read-only', function () {
         for (const { command, write } of COMMANDS) {
             assert.equal(typeof write, 'boolean', command);
-            assert.equal(write, command !== 'help', command);
+            assert.equal(write, command !== 'help' && command !== 'getStateUsages', command);
         }
     });
 

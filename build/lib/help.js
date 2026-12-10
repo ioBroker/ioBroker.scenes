@@ -12,6 +12,7 @@ exports.COMMANDS = [
     { command: 'enable', write: true },
     { command: 'disable', write: true },
     { command: 'stop', write: true },
+    { command: 'getStateUsages', write: false },
 ];
 exports.HELP = `ioBroker.scenes: scenes, groups and virtual groups. A scene is a state scene.0.<name> with a list of member
 states and their desired values; writing the scene state sets all members at once (with optional delays). An agent
@@ -31,6 +32,10 @@ Commands (sendTo scenes.0); sceneId = the ID of the scene state, e.g. "scene.0.B
   state, its triggers and its schedule: {result} or {warning: "Scene already enabled"/"Scene already disabled"}.
 - stop {sceneId}: cancels the delayed commands of a running scene that are not written yet (the written values
   stay): {result: "<n> pending commands stopped"}.
+- getStateUsages {ids?, lang?}: which scenes use which states and objects (for admin): {version: 1, usages: [{id,
+  access: [read|write|trigger], where, objectId, link, active?, runtime?}]}. Members are written and read, triggers
+  trigger, setpoints "{{<state id>}}" and rooms/functions are read; runtime = a state taken from a room/function.
+  With ids only the usages of these IDs.
 enable, disable and stop also take the scene ID as a plain string instead of {sceneId}; save needs {sceneId}.
 Errors: {error}, e.g. "Scene not found" (stop: also for a disabled scene), "No scene ID".
 
