@@ -52,6 +52,7 @@ Single-file adapter extending `@iobroker/adapter-core`. The `ScenesAdapter` clas
 - **Triggers:** Scenes can auto-activate when monitored states match conditions (`==`, `!=`, `<`, `>`, `<=`, `>=`, `update`)
 - **Cron scheduling:** Uses `node-schedule` for time-based scene activation
 - **Key internal maps:** `scenes` (config), `sceneValue` (current values), `ids` (state-to-scene mapping), `triggers` (trigger-to-scene mapping), `timers` (delayed executions)
+- **`getStateUsages`** (admin, `common.supportedMessages.stateUsages`): `src/lib/stateUsages.ts` turns the stored scene objects (`sceneObjects`, also the disabled ones) into usages; cached per language until `main()` runs again. Links `#tab-scenes/<scene id>` are opened by `src-admin/src/sceneLink.ts`
 
 ### Admin UI (`src-admin/`)
 

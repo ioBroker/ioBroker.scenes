@@ -8,6 +8,7 @@ import type { SceneEnumsValue, SceneMember, SceneObject, SceneTrigger } from './
 import { COMMANDS, HELP } from './lib/help';
 import { getMembersSchedule } from './lib/delays';
 import { isValueReached } from './lib/compare';
+import { collectSceneUsages, filterStateUsages, type StateUsage, type StateUsagesAnswer } from './lib/stateUsages';
 
 const NAMES: Record<string, { boolean?: string; number?: string; string?: string }> = {
     [Types.airCondition]: { boolean: 'POWER', number: 'SET' },
@@ -30,7 +31,11 @@ const NAMES: Record<string, { boolean?: string; number?: string; string?: string
     [Types.volumeGroup]: { boolean: 'SET' },
 };
 
-type SceneMemberEx = SceneMember & { actual?: ioBroker.StateValue };
+type SceneMemberEx = SceneMember & {
+    actual?: ioBroker.StateValue;
+    /** Index of the member in the stored scene, before the disabled members were removed and the categories expanded */
+    position?: number;
+};
 
 /**
  * Check if the enum member matches the filter of the enum settings.
@@ -84,6 +89,12 @@ export class ScenesAdapter extends Adapter {
     private activations: Record<string, number[]> = {};
     // scenes that were switched off by the loop protection and wait for the object update
     private blockedScenes: string[] = [];
+    /** The scene objects of this instance as they are stored, the disabled ones too: the source of getStateUsages */
+    private sceneObjects: Record<string, SceneObject> = {};
+    /** The usages of all scenes by language, built on the first request after the scenes were loaded */
+    private stateUsages = new Map<string, StateUsage[]>();
+    /** Loading of the scenes (main), null before the start */
+    private loading: Promise<void> | null = null;
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -100,7 +111,8 @@ export class ScenesAdapter extends Adapter {
             stateChange: (id, state) => this.onStateChange(id, state),
             objectChange: (id, obj) => this.onObjectChange(id, obj),
             ready: async (): Promise<void> => {
-                await this.main();
+                this.loading = this.main();
+                await this.loading;
                 this.subscribeForeignObjects('scene.*');
                 this.subscribeForeignObjects('enum.*');
             },
@@ -176,21 +188,86 @@ export class ScenesAdapter extends Adapter {
         if (id.startsWith('scene.')) {
             if (this.scenes[id]) {
                 this.restartAdapter();
-            } else if (obj) {
-                const sceneObj = obj as SceneObject;
-                if (sceneObj.common.engine === `system.adapter.${this.namespace}`) {
-                    this.restartAdapter();
-                }
+            } else if (obj && (obj as SceneObject).common?.engine === `system.adapter.${this.namespace}`) {
+                this.restartAdapter();
+            } else if (this.sceneObjects[id]) {
+                // a scene of this instance, that did not run, was deleted or moved to another instance
+                delete this.sceneObjects[id];
+                this.stateUsages.clear();
             }
         } else if (id.startsWith('enum.') && this.hasEnums) {
             this.restartAdapter();
         }
     }
 
+    /**
+     * The state IDs that the members from rooms and functions were expanded to at the start:
+     * by scene ID and the index of the member in the stored scene
+     */
+    getResolvedEnumIds(): Record<string, Record<number, string[]>> {
+        const result: Record<string, Record<number, string[]>> = {};
+        for (const [sceneId, scene] of Object.entries(this.scenes)) {
+            const stored = this.sceneObjects[sceneId]?.native?.members;
+            for (const member of scene.native.members as SceneMemberEx[]) {
+                if (member.id && member.position !== undefined && stored?.[member.position]?.enums) {
+                    ((result[sceneId] ||= {})[member.position] ||= []).push(member.id);
+                }
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Where the scenes of this instance use states and objects: the answer to `getStateUsages` (`StateUsagesAnswer`
+     * of js-controller). The list of all usages is built once per language and kept until the scenes are loaded again.
+     *
+     * @param request `{ids?, lang?}`: only the usages of these IDs, the texts in this language
+     */
+    async getStateUsages(request: unknown): Promise<StateUsagesAnswer> {
+        if (!this.loading) {
+            return { version: 1, usages: [], error: 'The instance is still starting' };
+        }
+        try {
+            await this.loading;
+        } catch (e) {
+            return { version: 1, usages: [], error: `Cannot read the scenes: ${e}` };
+        }
+        const { ids, lang } = (request && typeof request === 'object' ? request : {}) as {
+            ids?: unknown;
+            lang?: unknown;
+        };
+        const language = (typeof lang === 'string' && lang ? lang : 'en') as ioBroker.Languages;
+
+        let usages = this.stateUsages.get(language);
+        if (!usages) {
+            usages = collectSceneUsages({
+                scenes: Object.values(this.sceneObjects),
+                resolved: this.getResolvedEnumIds(),
+                lang: language,
+            });
+            this.stateUsages.set(language, usages);
+        }
+        return {
+            version: 1,
+            usages: filterStateUsages(
+                usages,
+                Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string' && !!id) : undefined,
+            ),
+        };
+    }
+
     async onMessage(obj: ioBroker.Message): Promise<void> {
         if (obj?.command === 'help') {
             if (obj.callback) {
                 this.sendTo(obj.from, obj.command, { help: HELP, commands: COMMANDS }, obj.callback);
+            }
+            return;
+        }
+        if (obj?.command === 'getStateUsages') {
+            // admin asks where the scenes use states and objects (common.supportedMessages.stateUsages):
+            // without ids for all of them whenever its object browser opens, so the answer comes from a cache
+            if (obj.callback) {
+                this.sendTo(obj.from, obj.command, await this.getStateUsages(obj.message), obj.callback);
             }
             return;
         }
@@ -444,7 +521,7 @@ export class ScenesAdapter extends Adapter {
         this.checkTimers = {};
         this.cronTasks = {};
 
-        this.main().catch(e => this.log.error(`Cannot restart adapter: ${e}`));
+        this.loading = this.main().catch(e => this.log.error(`Cannot restart adapter: ${e}`));
     }
 
     // Check if actual states are exactly as desired in the scene
@@ -1507,10 +1584,18 @@ export class ScenesAdapter extends Adapter {
             string,
             SceneObject
         >;
+        // every scene of this instance as it is stored, also the disabled ones: the source of getStateUsages
+        const sceneObjects: Record<string, SceneObject> = {};
         if (states) {
             for (const id in states) {
+                if (!Object.prototype.hasOwnProperty.call(states, id)) {
+                    continue;
+                }
+                if (states[id]?.common?.engine === `system.adapter.${this.namespace}`) {
+                    sceneObjects[id] = JSON.parse(JSON.stringify(states[id]));
+                }
                 // ignore if no states involved
-                if (!Object.prototype.hasOwnProperty.call(states, id) || !states[id].native?.members?.length) {
+                if (!states[id].native?.members?.length) {
                     continue;
                 }
                 // ignore if a scene is disabled
@@ -1546,6 +1631,8 @@ export class ScenesAdapter extends Adapter {
 
                     // Reset actual state
                     (this.scenes[id].native.members[m] as SceneMemberEx).actual = null;
+                    // the members from rooms and functions keep it, when they are expanded (getStateUsages)
+                    (this.scenes[id].native.members[m] as SceneMemberEx).position = m;
                 }
 
                 if (!states[id].native.members.length) {
@@ -1563,6 +1650,8 @@ export class ScenesAdapter extends Adapter {
                 } while (i !== -1);
             }
         }
+        this.sceneObjects = sceneObjects;
+        this.stateUsages.clear();
 
         await this.initScenes();
     }

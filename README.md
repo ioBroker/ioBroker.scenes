@@ -205,6 +205,9 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Added the message "getStateUsages": admin shows where the scenes use states and objects; the link opens the scene
+
 ### 5.6.0 (2026-12-05)
 * (@GermanBluefox) The option "Do not overwrite state if it has the required value" uses the tolerance of the member now, like the value of the scene (#334)
 * (@GermanBluefox) Added the direction of the tolerance: above and below (default), only above or only below the setpoint (#334)
