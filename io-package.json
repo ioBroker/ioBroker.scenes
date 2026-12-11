@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "scenes",
-    "version": "5.6.0",
+    "version": "5.6.1",
     "news": {
+      "5.6.1": {
+        "en": "Added the message \"getStateUsages\": admin shows where the scenes use states and objects; the link opens the scene",
+        "de": "Nachricht „getStateUsages“ hinzugefügt: Admin zeigt, wo die Szenen Zustände und Objekte verwenden; der Link öffnet",
+        "ru": "Добавлено сообщение «getStateUsages»: администратор показывает, где сцены используют состояния и объекты; ссылка открывает сцену",
+        "pt": "Adicionada a mensagem “getStateUsages”: admin mostra onde as cenas usam estados e objetos; o link abre",
+        "nl": "De boodschap „GetStateUsages” toegevoegd: admin laat zien waar de scènes statussen en objecten gebruiken; de link opent de scène",
+        "fr": "Ajout du message « GetStateUsages » : admin montre où les scènes utilisent des états et des objets ; le lien ouvre la scène",
+        "it": "Aggiunto «getStateUsages»: admin mostra dove le scene usano stati e oggetti; il link apre la scena",
+        "es": "Añadió el mensaje «getStateUsages»: el administrador muestra dónde las escenas usan estados y objetos; el enlace abre la escena",
+        "pl": "Dodano komunikat „GetStateUsages”: admin pokazuje, gdzie sceny używają stanów i obiektów; link otwiera scenę",
+        "uk": "Додано повідомлення «getStateUages»: адміністратор показує, де сцени використовують стани та об'єкти; посилання відкриває сцену",
+        "zh-cn": "添加了 “getStateUsages” 消息：管理员显示场景在哪里使用状态和对象；该链接打开场景"
+      },
       "5.6.0": {
         "en": "The option \"Do not overwrite state if it has the required value\" uses the tolerance of the member now, like the value of the scene (#334)\nAdded the direction of the tolerance: above and below (default), only above or only below the setpoint (#334)\nAdded the option \"Toggle TRUE/FALSE\" for the trigger of TRUE: every trigger switches the scene to the opposite value, e.g. for a button that sends only one value (#388)",
         "de": "Die Option „Status nicht überschreiben, falls nötig“ nutzt jetzt die Toleranz des Mitglieds, wie den Wert der Szene (#334)\nToleranzrichtung hinzugefügt: über und unter (Standard), nur über oder unter dem Sollwert (#334)\nOption „Toggle TRUE/FALSE“ für TRUE hinzugefügt: Jeder Trigger wechselt die Szene auf den Gegenwert, z. B. für eine Taste, die nur einen Wert sendet (#388)",
@@ -80,19 +93,6 @@
         "pl": "Dodano opcję „Tylko przy zmianie” dla wyzwalaczy, więc stan zapisany ponownie z tą samą wartością nie aktywuje już sceny. Jest domyślnie włączony i można go wyłączyć dla każdego wyzwalacza\nWartość wyzwalania jest teraz wybierana z listy, jeśli stan wyzwalania jest logiczny lub ma „common.states”\nDodano ochronę pętli: jeśli scena jest aktywowana zbyt często w krótkim czasie, zostanie automatycznie wyłączona",
         "uk": "Додана опція «Тільки при зміні» для тригерів, тому стан, який записується знову з тим же значенням, більше не активує сцену. Він увімкнений за замовчуванням і може бути вимкнений для кожного тригера\nЗначення тригера тепер вибирається зі списку, якщо стан тригера є булевим або має «common.states»\nДодано захист циклу: якщо сцена активується занадто часто за короткий час, вона буде вимкнена автоматично",
         "zh-cn": "为触发器添加了 “仅在更改时” 选项，因此使用相同值再次写入的状态不会再激活场景。它默认处于启用状态，每次触发时都可以将其关闭\n如果触发器状态为布尔值或具有 “common.states”，则现在可以从列表中选择触发器值\n添加了循环保护：如果场景在短时间内激活过于频繁，它将自动禁用"
-      },
-      "5.0.2": {
-        "en": "Adapter requires js-controller >= 6.0.11 now.\nCorrected the virtual group aggregation for the \"any\" mode\nAdded \"sum\" as virtual group function",
-        "de": "Adapter benötigt js-Controller >= 6.0.11 jetzt.\nKorrigiert die virtuelle Gruppenaggregation für den Modus \"any\"\nAdded \"sum\" als virtuelle Gruppenfunktion",
-        "ru": "Адаптер требует js-контроллер >= 6.0.11 сейчас.\nИсправлена агрегация виртуальных групп для режима «любой»\nДобавлена «сумма» в виде функции виртуальной группы",
-        "pt": "O adaptador requer js-controlador >= 6.0.11 agora.\nCorrigido a agregação de grupo virtual para o modo \"qualquer\"\nAdicionado \"soma\" como função de grupo virtual",
-        "nl": "Voor de adapter is nu js-controller > 6.0.11 nodig.\nDe virtual group-aggregatie voor de \"any\" modus gecorrigeerd\nToegevoegd \"som\" als virtuele groepsfunctie",
-        "fr": "Adaptateur nécessite js-controller >= 6.0.11 maintenant.\nCorrection de l'agrégation de groupe virtuel pour le mode \"any\"\nAjout de \"sum\" comme fonction de groupe virtuel",
-        "it": "Adattatore richiede js-controller >= 6.0.11 ora.\nCorretto l'aggregazione del gruppo virtuale per la modalità \"qualsiasi\"\nAggiunto \"sum\" come funzione di gruppo virtuale",
-        "es": "Adaptador requiere js-controller >= 6.0.11 ahora.\nCorregido la agregación del grupo virtual para el modo \"cualquier\"\nAñadido \"sum\" como función de grupo virtual",
-        "pl": "Adapter wymaga sterownika js- > = 6.0.11 teraz.\nKorekta wirtualnej agregacji grupy dla trybu \"any\"\nDodano \"sum\" jako funkcję wirtualnej grupy",
-        "uk": "Адаптер вимагає js-controller >=6.0.11 тепер.\nВиправлено агрегацію віртуальної групи за режим «будь-який»\nДодано функцію віртуальної групи",
-        "zh-cn": "适配器需要js控制器 >= 6.0.11 现在.\n更正“ 任意” 模式的虚拟组汇总\n添加“ sum” 作为虚拟组函数"
       }
     },
     "titleLang": {
