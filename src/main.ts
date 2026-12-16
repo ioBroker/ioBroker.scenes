@@ -4,11 +4,12 @@ import { Adapter, type AdapterOptions } from '@iobroker/adapter-core';
 import schedule, { type Job } from 'node-schedule';
 import ChannelDetector, { type DetectOptions, Types } from '@iobroker/type-detector';
 
-import type { SceneEnumsValue, SceneMember, SceneObject, SceneTrigger } from './types';
+import type { SceneEnumsValue, SceneLoopMarker, SceneMember, SceneObject, SceneTrigger } from './types';
 import { COMMANDS, HELP } from './lib/help';
 import { getMembersSchedule } from './lib/delays';
 import { isValueReached } from './lib/compare';
 import { collectSceneUsages, filterStateUsages, type StateUsage, type StateUsagesAnswer } from './lib/stateUsages';
+import { healthFindings, type HealthFinding, type InvalidCron } from './lib/health';
 
 const NAMES: Record<string, { boolean?: string; number?: string; string?: string }> = {
     [Types.airCondition]: { boolean: 'POWER', number: 'SET' },
@@ -95,6 +96,10 @@ export class ScenesAdapter extends Adapter {
     private stateUsages = new Map<string, StateUsage[]>();
     /** Loading of the scenes (main), null before the start */
     private loading: Promise<void> | null = null;
+    /** The cron rules that node-schedule refused at the last start, by scene ID: for the system health of admin */
+    private invalidCrons: Record<string, InvalidCron[]> = {};
+    /** The members from rooms and functions that found no state at the last start, by scene ID: their index */
+    private emptyEnumMembers: Record<string, number[]> = {};
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -113,6 +118,8 @@ export class ScenesAdapter extends Adapter {
             ready: async (): Promise<void> => {
                 this.loading = this.main();
                 await this.loading;
+                // before the subscription, so that the cleaned objects do not restart the scenes
+                await this.forgetLoopsOfEnabledScenes();
                 this.subscribeForeignObjects('scene.*');
                 this.subscribeForeignObjects('enum.*');
             },
@@ -186,6 +193,17 @@ export class ScenesAdapter extends Adapter {
 
     onObjectChange(id: string, obj: ioBroker.Object | null | undefined): void {
         if (id.startsWith('scene.')) {
+            const sceneObj = obj as SceneObject | null | undefined;
+            if (
+                sceneObj?.common?.engine === `system.adapter.${this.namespace}` &&
+                sceneObj.common.enabled &&
+                sceneObj.native?.disabledByLoop
+            ) {
+                // enabled again: the reason, why the loop protection switched it off, is gone.
+                // The cleaned object restarts the scenes, when it is written
+                void this.forgetLoop(id);
+                return;
+            }
             if (this.scenes[id]) {
                 this.restartAdapter();
             } else if (obj && (obj as SceneObject).common?.engine === `system.adapter.${this.namespace}`) {
@@ -256,6 +274,69 @@ export class ScenesAdapter extends Adapter {
         };
     }
 
+    /**
+     * Removes the reason, why the loop protection switched a scene off, after the scene was enabled again, and restarts
+     * the scenes, if nothing was written
+     *
+     * @param sceneId ID of the scene
+     */
+    async forgetLoop(sceneId: string): Promise<void> {
+        try {
+            const sceneObj = (await this.getForeignObjectAsync(sceneId)) as SceneObject | null | undefined;
+            if (sceneObj?.common?.enabled && sceneObj.native?.disabledByLoop) {
+                delete sceneObj.native.disabledByLoop;
+                delete sceneObj.ts;
+                // its change restarts the scenes
+                await this.setForeignObjectAsync(sceneId, sceneObj);
+                return;
+            }
+        } catch (e) {
+            this.log.error(`Cannot update scene "${sceneId}": ${e instanceof Error ? e.message : e}`);
+        }
+        this.restartAdapter();
+    }
+
+    /** The scenes, that were enabled again while the adapter did not run, lose the reason of the loop protection */
+    async forgetLoopsOfEnabledScenes(): Promise<void> {
+        for (const [sceneId, stored] of Object.entries(this.sceneObjects)) {
+            if (!stored.common?.enabled || !stored.native?.disabledByLoop) {
+                continue;
+            }
+            try {
+                const sceneObj = (await this.getForeignObjectAsync(sceneId)) as SceneObject | null | undefined;
+                if (sceneObj?.common?.enabled && sceneObj.native?.disabledByLoop) {
+                    delete sceneObj.native.disabledByLoop;
+                    delete sceneObj.ts;
+                    await this.setForeignObjectAsync(sceneId, sceneObj);
+                }
+                delete stored.native.disabledByLoop;
+            } catch (e) {
+                this.log.error(`Cannot update scene "${sceneId}": ${e instanceof Error ? e.message : e}`);
+            }
+        }
+    }
+
+    /**
+     * What admin shows in its system health (`getHealth`, `common.supportedMessages.health`): from what the adapter
+     * found at its last start, without reading anything
+     */
+    async getHealth(): Promise<HealthFinding[]> {
+        if (!this.loading) {
+            return [];
+        }
+        try {
+            await this.loading;
+        } catch {
+            return [];
+        }
+        return healthFindings({
+            scenes: Object.values(this.sceneObjects),
+            running: Object.keys(this.scenes),
+            invalidCrons: this.invalidCrons,
+            emptyEnumMembers: this.emptyEnumMembers,
+        });
+    }
+
     async onMessage(obj: ioBroker.Message): Promise<void> {
         if (obj?.command === 'help') {
             if (obj.callback) {
@@ -268,6 +349,13 @@ export class ScenesAdapter extends Adapter {
             // without ids for all of them whenever its object browser opens, so the answer comes from a cache
             if (obj.callback) {
                 this.sendTo(obj.from, obj.command, await this.getStateUsages(obj.message), obj.callback);
+            }
+            return;
+        }
+        if (obj?.command === 'getHealth') {
+            // the system health of admin asks during its deep check
+            if (obj.callback) {
+                this.sendTo(obj.from, obj.command, await this.getHealth(), obj.callback);
             }
             return;
         }
@@ -320,6 +408,10 @@ export class ScenesAdapter extends Adapter {
             if (sceneObj) {
                 if (!sceneObj.common.enabled) {
                     sceneObj.common.enabled = true;
+                    // the loop protection does not count anymore
+                    if (sceneObj.native?.disabledByLoop) {
+                        delete sceneObj.native.disabledByLoop;
+                    }
                     delete sceneObj.ts;
                     await this.setForeignObjectAsync(sceneObj._id, sceneObj);
                     this.sendTo(obj.from, obj.command, { result: 'Scene was enabled' }, obj.callback);
@@ -1025,8 +1117,9 @@ export class ScenesAdapter extends Adapter {
      *
      * @param sceneId ID of the scene
      * @param reason why the scene must be disabled. Used for the log output
+     * @param loop the loop protection switched it off: stored in the scene for the system health of admin
      */
-    async disableScene(sceneId: string, reason: string): Promise<void> {
+    async disableScene(sceneId: string, reason: string, loop?: SceneLoopMarker): Promise<void> {
         this.log.error(`Scene "${sceneId}" will be disabled: ${reason}`);
 
         try {
@@ -1036,6 +1129,10 @@ export class ScenesAdapter extends Adapter {
             }
             if (sceneObj.common.enabled !== false) {
                 sceneObj.common.enabled = false;
+                if (loop) {
+                    sceneObj.native = sceneObj.native || {};
+                    sceneObj.native.disabledByLoop = loop;
+                }
                 delete sceneObj.ts;
                 // the object change restarts the adapter and the disabled scene will not be loaded anymore
                 await this.setForeignObjectAsync(sceneId, sceneObj);
@@ -1085,6 +1182,7 @@ export class ScenesAdapter extends Adapter {
         void this.disableScene(
             sceneId,
             `it was activated ${activations.length} times in ${interval} ms. Most likely the scene changes a state, that triggers this scene again`,
+            { ts: now, count: activations.length, interval },
         );
 
         return true;
@@ -1243,10 +1341,24 @@ export class ScenesAdapter extends Adapter {
                 this.cronTasks[scheduleName] = null;
             }
 
-            this.cronTasks[scheduleName] = schedule.scheduleJob(sStruct.cron, () => {
-                this.log.debug(`cron for ${sceneId}(${isTrue}): ${sStruct.cron}`);
-                this.activateScene(sceneId, isTrue);
-            });
+            let job: Job | null = null;
+            try {
+                job = schedule.scheduleJob(sStruct.cron, () => {
+                    this.log.debug(`cron for ${sceneId}(${isTrue}): ${sStruct.cron}`);
+                    this.activateScene(sceneId, isTrue);
+                });
+            } catch (e) {
+                this.log.debug(`Cannot parse cron "${sStruct.cron}": ${e}`);
+            }
+            this.cronTasks[scheduleName] = job;
+            if (!job) {
+                // node-schedule refuses a rule that is invalid or never due
+                this.log.warn(`Cannot schedule "${sStruct.cron}" for ${sceneId}(${isTrue}): invalid or never due`);
+                (this.invalidCrons[sceneId] ||= []).push({
+                    isTrue,
+                    cron: typeof sStruct.cron === 'string' ? sStruct.cron : JSON.stringify(sStruct.cron),
+                });
+            }
         } else if (this.cronTasks[scheduleName]) {
             this.cronTasks[scheduleName].cancel();
             delete this.cronTasks[scheduleName];
@@ -1287,8 +1399,9 @@ export class ScenesAdapter extends Adapter {
     getAllEnumIds(enumsSettings: SceneEnumsValue): string[] {
         const ids: string[] = [];
 
+        // a deleted room, function or category has no members (admin reports it with getStateUsages)
         enumsSettings.rooms.forEach(roomId => {
-            const members = this.enumsRecord[roomId].common.members;
+            const members = this.enumsRecord[roomId]?.common?.members;
             if (members) {
                 for (let r = 0; r < members.length; r++) {
                     if (!ids.includes(members[r])) {
@@ -1300,7 +1413,7 @@ export class ScenesAdapter extends Adapter {
 
         if (!enumsSettings.rooms.length) {
             enumsSettings.funcs.forEach(funcId => {
-                const members = this.enumsRecord[funcId].common.members;
+                const members = this.enumsRecord[funcId]?.common?.members;
                 if (members) {
                     for (let r = 0; r < members.length; r++) {
                         if (!ids.includes(members[r])) {
@@ -1313,13 +1426,13 @@ export class ScenesAdapter extends Adapter {
             for (let i = ids.length - 1; i >= 0; i--) {
                 const id = ids[i];
                 // find this id in all functions
-                if (!enumsSettings.funcs.find(funcId => this.enumsRecord[funcId].common.members?.includes(id))) {
+                if (!enumsSettings.funcs.find(funcId => this.enumsRecord[funcId]?.common?.members?.includes(id))) {
                     ids.splice(i, 1);
                 }
             }
         }
         enumsSettings.others.forEach(enumId => {
-            const members = this.enumsRecord[enumId].common.members;
+            const members = this.enumsRecord[enumId]?.common?.members;
             if (members) {
                 for (let r = 0; r < members.length; r++) {
                     if (!ids.includes(members[r])) {
@@ -1454,6 +1567,7 @@ export class ScenesAdapter extends Adapter {
         const ids = await this.filterEnumIds(this.getAllEnumIds(enumsSettings), enumsSettings, sceneId);
 
         // copy all settings from the first member
+        let added = 0;
         for (let i = 0; i < ids.length; i++) {
             const controlId = await this.getControlState(ids[i], enumsSettings.type, sceneId);
             if (!controlId) {
@@ -1467,6 +1581,19 @@ export class ScenesAdapter extends Adapter {
             }
             // place this member on the place of index
             this.scenes[sceneId].native.members.splice(index++, 0, newMember);
+            added++;
+        }
+
+        // the member switches nothing; if a category does not exist anymore, admin reports that already
+        const position = (patternMember as SceneMemberEx).position;
+        const enumIds: string[] = [
+            ...(enumsSettings.rooms || []),
+            ...(enumsSettings.funcs || []),
+            ...(enumsSettings.others || []),
+        ];
+        if (!added && position !== undefined && enumIds.every(enumId => this.enumsRecord[enumId])) {
+            this.log.warn(`Member ${position + 1} of "${sceneId}" finds no states in its rooms and functions`);
+            (this.emptyEnumMembers[sceneId] ||= []).push(position);
         }
     }
 
@@ -1579,6 +1706,8 @@ export class ScenesAdapter extends Adapter {
     }
 
     async main(): Promise<void> {
+        this.invalidCrons = {};
+        this.emptyEnumMembers = {};
         // Read all scenes
         const states: Record<string, SceneObject> = (await this.getForeignObjectsAsync('scene.*', 'state')) as Record<
             string,
