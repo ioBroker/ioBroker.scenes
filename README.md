@@ -205,6 +205,10 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Reports to the system health of admin 8.4: scenes switched off by the loop protection, schedules and trigger conditions that do not work, members from rooms and functions that find no states
+* (@GermanBluefox) A member with a deleted room or function no longer stops the adapter at its start
+
 ### 5.6.1 (2026-12-11)
 * (@GermanBluefox) Added the message "getStateUsages": admin shows where the scenes use states and objects; the link opens the scene
 

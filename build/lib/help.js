@@ -13,6 +13,7 @@ exports.COMMANDS = [
     { command: 'disable', write: true },
     { command: 'stop', write: true },
     { command: 'getStateUsages', write: false },
+    { command: 'getHealth', write: false },
 ];
 exports.HELP = `ioBroker.scenes: scenes, groups and virtual groups. A scene is a state scene.0.<name> with a list of member
 states and their desired values; writing the scene state sets all members at once (with optional delays). An agent
@@ -36,6 +37,9 @@ Commands (sendTo scenes.0); sceneId = the ID of the scene state, e.g. "scene.0.B
   access: [read|write|trigger], where, objectId, link, active?, runtime?}]}. Members are written and read, triggers
   trigger, setpoints "{{<state id>}}" and rooms/functions are read; runtime = a state taken from a room/function.
   With ids only the usages of these IDs.
+- getHealth {lang?}: what admin shows in its system health: [{check, severity, lens, subject, title, message, link}]
+  for scenes switched off by the loop protection, schedules and trigger conditions that do not work and members
+  from rooms/functions without states; texts in all languages. Answered from what the adapter found at its start.
 enable, disable and stop also take the scene ID as a plain string instead of {sceneId}; save needs {sceneId}.
 Errors: {error}, e.g. "Scene not found" (stop: also for a disabled scene), "No scene ID".
 
