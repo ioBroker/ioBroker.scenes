@@ -32,7 +32,7 @@
     "@iobroker/legacy-testing": "^4.0.2",
     "@iobroker/testing": "^6.3.6",
     "@iobroker/types": "^7.2.5",
-    "@iobroker/web-components": "^0.8.0",
+    "@iobroker/web-components": "^0.8.1",
     "@types/node-schedule": "^2.1.8",
     "typescript": "~6.0.3"
   },
