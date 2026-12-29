@@ -1,4 +1,8 @@
 # Older changes
+## 5.3.0 (2026-11-09)
+* (@GermanBluefox) Added the web component `iob-scenes-scene` - the devices widget "Scene Button" for Aura and other hosts (`common.webComponents`); the name and the description of the devices widget are translated into all languages now
+* (copilot) Adapter requires node.js >= 22.19.0 now
+
 ## 5.2.0 (2026-10-24)
 * (reloxx13) Recognize uppercase and mixed-case boolean scene commands, so nested scenes receive FALSE correctly (#475)
 * (@GermanBluefox) The state of a scene, that controls other scenes with "TRUE"/"FALSE", is now detected correctly and is not "uncertain" anymore (#475)
