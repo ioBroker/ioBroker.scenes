@@ -150,6 +150,13 @@
       "Сцены"
     ],
     "compact": true,
+    "redundancy": {
+      "supportedModes": [
+        "cold",
+        "warm"
+      ],
+      "mode": "warm"
+    },
     "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.scenes/master/admin/scenes.png",
     "localLinks": {
       "_default": "/adapter/scenes/tab.html"

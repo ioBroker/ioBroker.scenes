@@ -134,6 +134,8 @@ class ScenesAdapter extends adapter_core_1.Adapter {
             stateChange: (id, state) => this.onStateChange(id, state),
             objectChange: (id, obj) => this.onObjectChange(id, obj),
             ready: async () => {
+                // On the slave of a redundant pair everything is loaded, but only the master activates scenes
+                await this.redundancy?.whenActive?.();
                 this.loading = this.main();
                 await this.loading;
                 this.subscribeForeignObjects('scene.*');

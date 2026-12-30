@@ -111,6 +111,8 @@ export class ScenesAdapter extends Adapter {
             stateChange: (id, state) => this.onStateChange(id, state),
             objectChange: (id, obj) => this.onObjectChange(id, obj),
             ready: async (): Promise<void> => {
+                // On the slave of a redundant pair everything is loaded, but only the master activates scenes
+                await (this as { redundancy?: { whenActive?: () => Promise<void> } }).redundancy?.whenActive?.();
                 this.loading = this.main();
                 await this.loading;
                 this.subscribeForeignObjects('scene.*');
