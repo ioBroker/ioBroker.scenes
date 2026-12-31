@@ -19,7 +19,7 @@
     "url": "https://github.com/ioBroker/ioBroker.scenes"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3",
+    "@iobroker/adapter-core": "^3.5.0",
     "@iobroker/type-detector": "^6.2.0",
     "node-schedule": "^2.1.2"
   },
