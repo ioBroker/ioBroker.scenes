@@ -1,6 +1,6 @@
 {
   "name": "iobroker.scenes",
-  "version": "5.6.1",
+  "version": "5.6.2",
   "description": "Scenes for ioBroker.",
   "author": {
     "name": "bluefox",
@@ -19,8 +19,8 @@
     "url": "https://github.com/ioBroker/ioBroker.scenes"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3",
-    "@iobroker/type-detector": "^6.2.0",
+    "@iobroker/adapter-core": "^3.5.0",
+    "@iobroker/type-detector": "^6.3.1",
     "node-schedule": "^2.1.2"
   },
   "devDependencies": {
@@ -30,9 +30,9 @@
     "@iobroker/build-tools": "^3.0.3",
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/legacy-testing": "^4.0.2",
-    "@iobroker/testing": "^6.3.4",
-    "@iobroker/types": "^7.2.5",
-    "@iobroker/web-components": "^0.8.0",
+    "@iobroker/testing": "^6.3.6",
+    "@iobroker/types": "^8.0.2",
+    "@iobroker/web-components": "^0.8.1",
     "@types/node-schedule": "^2.1.8",
     "typescript": "~6.0.3"
   },
