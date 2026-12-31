@@ -12,15 +12,15 @@
     "scenes"
   ],
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.22.2"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/ioBroker/ioBroker.scenes"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.5.0",
-    "@iobroker/type-detector": "^6.3.1",
+    "@iobroker/adapter-core": "^4.0.0",
+    "@iobroker/type-detector": "^6.4.0",
     "node-schedule": "^2.1.2"
   },
   "devDependencies": {
@@ -31,7 +31,7 @@
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/legacy-testing": "^4.0.2",
     "@iobroker/testing": "^6.3.6",
-    "@iobroker/types": "^8.0.2",
+    "@iobroker/types": "^8.0.5",
     "@iobroker/web-components": "^0.8.1",
     "@types/node-schedule": "^2.1.8",
     "typescript": "~6.0.3"

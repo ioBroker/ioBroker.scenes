@@ -9,7 +9,7 @@
         "lint": "eslint -c eslint.config.mjs src"
     },
     "devDependencies": {
-        "@iobroker/types": "^8.0.2",
+        "@iobroker/types": "^8.0.5",
         "@iobroker/web-components": "^0.8.1",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",

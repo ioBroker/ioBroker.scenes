@@ -205,6 +205,10 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
+* (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
+
 ### 5.6.3 (2026-12-31)
 * (@GermanBluefox) Reports to the system health of admin: scenes switched off by the loop protection, schedules and trigger conditions that do not work, members from rooms and functions that find no states
 * (@GermanBluefox) A member with a deleted room or function no longer stops the adapter at its start
