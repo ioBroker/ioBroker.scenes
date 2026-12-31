@@ -71,6 +71,8 @@ export type SceneConfig = {
     loopProtectionCount?: number;
     /** Length of the time window for the loop protection in ms. Default: 10000 */
     loopProtectionInterval?: number;
+    /** Written by the adapter when the loop protection switched the scene off */
+    disabledByLoop?: { ts: number; count: number; interval: number };
 };
 
 export type SceneCommon = ioBroker.StateCommon & { engine: string; enabled: boolean };

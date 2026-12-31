@@ -694,6 +694,8 @@ class App extends GenericApp<AppProps, AppState> {
                 : scene.common.name || '';
 
         scene.common.name = `${name} ${I18n.t('copy')}`;
+        // the loop protection switched off the original and not the copy
+        delete scene.native.disabledByLoop;
 
         this.setState({ changingScene: scene._id }, () =>
             this.saveScene(scene._id, scene)
