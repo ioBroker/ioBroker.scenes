@@ -205,6 +205,10 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Reports to the system health of admin: scenes switched off by the loop protection, schedules and trigger conditions that do not work, members from rooms and functions that find no states
+* (@GermanBluefox) A member with a deleted room or function no longer stops the adapter at its start
+
 ### 5.6.2 (2026-12-29)
 * (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 

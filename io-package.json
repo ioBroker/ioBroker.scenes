@@ -138,7 +138,8 @@
     "supportedMessages": {
       "custom": true,
       "help": true,
-      "stateUsages": true
+      "stateUsages": true,
+      "health": true
     },
     "adminUI": {
       "config": "none"
