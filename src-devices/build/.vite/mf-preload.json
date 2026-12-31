@@ -1,18 +1,18 @@
 {
   "hostInit": [
-    "assets/Components-CfgTS0GA.js",
-    "assets/hostInit-BkA9ooHQ.js",
-    "assets/index-BonPLR5H.js",
+    "assets/Components-BefTiOQn.js",
+    "assets/hostInit-1AEZ8w_G.js",
+    "assets/index-BnyTyFZV.js",
     "assets/translations-DdTA7oFV.js",
     "customDevices.js",
-    "assets/_virtual_mf-localSharedImportMap___mfe_internal__DevicesWidgetScenesSet__mf_owner__1-BQljOOE-.js",
-    "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js",
-    "assets/defineProperty-SYR3ehuq.js",
-    "assets/helpers-D1GfyoCA.js",
-    "assets/vite-preload-helper-DVTsklIy.js",
-    "assets/dist-UpGb9tOi.js",
+    "assets/_virtual_mf-localSharedImportMap___mfe_internal__DevicesWidgetScenesSet__mf_owner__1-CZnYM5fw.js",
+    "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js",
+    "assets/defineProperty-oY8qjxLG.js",
+    "assets/helpers-BlWdLsvy.js",
+    "assets/vite-preload-helper-DBu70wCt.js",
+    "assets/dist-CzMFEyu4.js",
     "assets/rolldown-runtime-BLXQ4ufn.js",
-    "assets/utils-teT-RpK4.js"
+    "assets/utils-Ck2p7QBb.js"
   ],
   "remoteEntries": [],
   "remoteManifests": []

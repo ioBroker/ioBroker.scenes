@@ -1,10 +1,10 @@
 {
-  "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js",
+  "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js": {
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_vite-preload-helper-DVTsklIy.js"
+      "_vite-preload-helper-DBu70wCt.js"
     ],
     "dynamicImports": [
       "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react__prebuild__.js",
@@ -18,58 +18,58 @@
       "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_gui_mf_2_components__prebuild__.js"
     ]
   },
-  "_createSvgIcon-CvKR-u0J.js": {
-    "file": "assets/createSvgIcon-CvKR-u0J.js",
+  "_createSvgIcon-BaNeI_N1.js": {
+    "file": "assets/createSvgIcon-BaNeI_N1.js",
     "name": "createSvgIcon",
     "imports": [
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js",
-      "_defaultTheme-BqjOBHbK.js",
-      "_emotion-serialize.esm-SmIC5JX_.js"
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js",
+      "_defaultTheme-B4SJVWYB.js",
+      "_emotion-serialize.esm-D_Ckv-p_.js"
     ]
   },
-  "_defaultTheme-BqjOBHbK.js": {
-    "file": "assets/defaultTheme-BqjOBHbK.js",
+  "_defaultTheme-B4SJVWYB.js": {
+    "file": "assets/defaultTheme-B4SJVWYB.js",
     "name": "defaultTheme",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js"
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js"
     ]
   },
-  "_defineProperty-SYR3ehuq.js": {
-    "file": "assets/defineProperty-SYR3ehuq.js",
+  "_defineProperty-oY8qjxLG.js": {
+    "file": "assets/defineProperty-oY8qjxLG.js",
     "name": "defineProperty"
   },
-  "_dist-UpGb9tOi.js": {
-    "file": "assets/dist-UpGb9tOi.js",
+  "_dist-CzMFEyu4.js": {
+    "file": "assets/dist-CzMFEyu4.js",
     "name": "dist",
     "imports": [
-      "_utils-teT-RpK4.js"
+      "_utils-Ck2p7QBb.js"
     ]
   },
-  "_emotion-cache.browser.esm-B_eGHfps.js": {
-    "file": "assets/emotion-cache.browser.esm-B_eGHfps.js",
+  "_emotion-cache.browser.esm-DYktoWGh.js": {
+    "file": "assets/emotion-cache.browser.esm-DYktoWGh.js",
     "name": "emotion-cache.browser.esm"
   },
-  "_emotion-serialize.esm-SmIC5JX_.js": {
-    "file": "assets/emotion-serialize.esm-SmIC5JX_.js",
+  "_emotion-serialize.esm-D_Ckv-p_.js": {
+    "file": "assets/emotion-serialize.esm-D_Ckv-p_.js",
     "name": "emotion-serialize.esm"
   },
-  "_emotion-use-insertion-effect-with-fallbacks.browser.esm-CoXgraXH.js": {
-    "file": "assets/emotion-use-insertion-effect-with-fallbacks.browser.esm-CoXgraXH.js",
+  "_emotion-use-insertion-effect-with-fallbacks.browser.esm-CJhsp-Rf.js": {
+    "file": "assets/emotion-use-insertion-effect-with-fallbacks.browser.esm-CJhsp-Rf.js",
     "name": "emotion-use-insertion-effect-with-fallbacks.browser.esm",
     "imports": [
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js"
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js"
     ]
   },
-  "_helpers-D1GfyoCA.js": {
-    "file": "assets/helpers-D1GfyoCA.js",
+  "_helpers-BlWdLsvy.js": {
+    "file": "assets/helpers-BlWdLsvy.js",
     "name": "helpers",
     "imports": [
-      "_utils-teT-RpK4.js"
+      "_utils-Ck2p7QBb.js"
     ]
   },
-  "_react.production-FiI79Gu_.js": {
-    "file": "assets/react.production-FiI79Gu_.js",
+  "_react.production-C3KWEWEP.js": {
+    "file": "assets/react.production-C3KWEWEP.js",
     "name": "react.production",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js"
@@ -79,24 +79,24 @@
     "file": "assets/rolldown-runtime-BLXQ4ufn.js",
     "name": "rolldown-runtime"
   },
-  "_useTheme-I4ZdAos7.js": {
-    "file": "assets/useTheme-I4ZdAos7.js",
+  "_useTheme-C_lGQhof.js": {
+    "file": "assets/useTheme-C_lGQhof.js",
     "name": "useTheme",
     "imports": [
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js",
-      "_defaultTheme-BqjOBHbK.js"
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js",
+      "_defaultTheme-B4SJVWYB.js"
     ]
   },
-  "_utils-teT-RpK4.js": {
-    "file": "assets/utils-teT-RpK4.js",
+  "_utils-Ck2p7QBb.js": {
+    "file": "assets/utils-Ck2p7QBb.js",
     "name": "utils"
   },
-  "_vite-preload-helper-DVTsklIy.js": {
-    "file": "assets/vite-preload-helper-DVTsklIy.js",
+  "_vite-preload-helper-DBu70wCt.js": {
+    "file": "assets/vite-preload-helper-DBu70wCt.js",
     "name": "vite-preload-helper"
   },
   "index.html": {
-    "file": "assets/index-BonPLR5H.js",
+    "file": "assets/index-BnyTyFZV.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true
@@ -108,19 +108,19 @@
     "isDynamicEntry": true
   },
   "node_modules/@sentry/browser/build/npm/esm/prod/index.js": {
-    "file": "assets/prod-B96cALKK.js",
+    "file": "assets/prod-Cnjga74H.js",
     "name": "prod",
     "src": "node_modules/@sentry/browser/build/npm/esm/prod/index.js",
     "isDynamicEntry": true
   },
   "src/Components.tsx": {
-    "file": "assets/Components-CfgTS0GA.js",
+    "file": "assets/Components-BefTiOQn.js",
     "name": "Components",
     "src": "src/Components.tsx",
     "isEntry": true,
     "imports": [
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js",
-      "_defineProperty-SYR3ehuq.js"
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js",
+      "_defineProperty-oY8qjxLG.js"
     ]
   },
   "src/translations.ts": {
@@ -134,9 +134,9 @@
     "name": "remoteEntry",
     "src": "virtual:mf-REMOTE_ENTRY_ID:__mfe_internal__DevicesWidgetScenesSet__customDevices_js",
     "imports": [
-      "_dist-UpGb9tOi.js",
-      "_helpers-D1GfyoCA.js",
-      "_vite-preload-helper-DVTsklIy.js"
+      "_dist-CzMFEyu4.js",
+      "_helpers-BlWdLsvy.js",
+      "_vite-preload-helper-DBu70wCt.js"
     ],
     "dynamicImports": [
       "src/Components.tsx",
@@ -145,13 +145,13 @@
     ]
   },
   "virtual:mf-localSharedImportMap:__mfe_internal__DevicesWidgetScenesSet__mf_owner__1": {
-    "file": "assets/_virtual_mf-localSharedImportMap___mfe_internal__DevicesWidgetScenesSet__mf_owner__1-BQljOOE-.js",
+    "file": "assets/_virtual_mf-localSharedImportMap___mfe_internal__DevicesWidgetScenesSet__mf_owner__1-CZnYM5fw.js",
     "name": "_virtual_mf-localSharedImportMap___mfe_internal__DevicesWidgetScenesSet__mf_owner__1",
     "src": "virtual:mf-localSharedImportMap:__mfe_internal__DevicesWidgetScenesSet__mf_owner__1",
     "isDynamicEntry": true,
     "imports": [
-      "_dist-UpGb9tOi.js",
-      "_vite-preload-helper-DVTsklIy.js"
+      "_dist-CzMFEyu4.js",
+      "_vite-preload-helper-DBu70wCt.js"
     ],
     "dynamicImports": [
       "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react__prebuild__.js",
@@ -166,52 +166,52 @@
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_react__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_react__prebuild__-NGyNQ26n.js",
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_react__prebuild__-D7ddIt7k.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_react__prebuild__",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_react__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js",
-      "_emotion-cache.browser.esm-B_eGHfps.js",
-      "_emotion-use-insertion-effect-with-fallbacks.browser.esm-CoXgraXH.js",
-      "_emotion-serialize.esm-SmIC5JX_.js"
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js",
+      "_emotion-cache.browser.esm-DYktoWGh.js",
+      "_emotion-use-insertion-effect-with-fallbacks.browser.esm-CJhsp-Rf.js",
+      "_emotion-serialize.esm-D_Ckv-p_.js"
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_styled__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_styled__prebuild__-C98XTcC0.js",
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_styled__prebuild__-CcLh_A6n.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_styled__prebuild__",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_emotion_mf_1_styled__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_emotion-use-insertion-effect-with-fallbacks.browser.esm-CoXgraXH.js",
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js",
-      "_emotion-serialize.esm-SmIC5JX_.js"
+      "_emotion-use-insertion-effect-with-fallbacks.browser.esm-CJhsp-Rf.js",
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js",
+      "_emotion-serialize.esm-D_Ckv-p_.js"
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_dm_mf_2_widgets__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_dm_mf_2_widgets__prebuild__-C5Ol8w6i.js",
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_dm_mf_2_widgets__prebuild__-Dyd1jh6E.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_dm_mf_2_widgets__prebuild__",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_dm_mf_2_widgets__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js"
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js"
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_gui_mf_2_components__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_gui_mf_2_components__prebuild__-BtE4HBin.js",
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_gui_mf_2_components__prebuild__-B3yTbhj1.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_gui_mf_2_components__prebuild__",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_iobroker_mf_1_gui_mf_2_components__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_defaultTheme-BqjOBHbK.js",
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js",
-      "_defineProperty-SYR3ehuq.js",
-      "_vite-preload-helper-DVTsklIy.js",
-      "_useTheme-I4ZdAos7.js"
+      "_defaultTheme-B4SJVWYB.js",
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js",
+      "_defineProperty-oY8qjxLG.js",
+      "_vite-preload-helper-DBu70wCt.js",
+      "_useTheme-C_lGQhof.js"
     ],
     "dynamicImports": [
       "node_modules/@sentry/browser/build/npm/esm/prod/index.js",
@@ -219,43 +219,43 @@
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_icons_mf_2_material__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_icons_mf_2_material__prebuild__-C8LuDlvT.js",
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_icons_mf_2_material__prebuild__-DPqGVVZ8.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_icons_mf_2_material__prebuild__",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_icons_mf_2_material__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_createSvgIcon-CvKR-u0J.js",
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js"
+      "_createSvgIcon-BaNeI_N1.js",
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js"
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_material__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_material__prebuild__-DCG5ihJm.js",
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_material__prebuild__-DvQceUnF.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_material__prebuild__",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild___mf_0_mui_mf_1_material__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_defaultTheme-BqjOBHbK.js",
-      "_createSvgIcon-CvKR-u0J.js",
-      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-C0mwEWXg.js",
-      "_useTheme-I4ZdAos7.js",
-      "_defineProperty-SYR3ehuq.js",
-      "_emotion-cache.browser.esm-B_eGHfps.js"
+      "_defaultTheme-B4SJVWYB.js",
+      "_createSvgIcon-BaNeI_N1.js",
+      "__virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__loadShare__shared-BRtK9G1u.js",
+      "_useTheme-C_lGQhof.js",
+      "_defineProperty-oY8qjxLG.js",
+      "_emotion-cache.browser.esm-DYktoWGh.js"
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react__prebuild__-DUwErDRH.js",
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react__prebuild__-BM8VLbgf.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react__prebuild__",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_react.production-FiI79Gu_.js"
+      "_react.production-C3KWEWEP.js"
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__-BMOh-SDD.js",
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__-D_bmv4eo.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__.js",
     "isDynamicEntry": true,
@@ -264,22 +264,22 @@
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_2_dom__prebuild__.js": {
-    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_2_dom__prebuild__-CICKD_Cm.js",
+    "file": "assets/_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_2_dom__prebuild__-DofhWAi4.js",
     "name": "_virtual_mf___mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_2_dom__prebuild__",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__178816729093548__prebuild__react_mf_2_dom__prebuild__.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_react.production-FiI79Gu_.js"
+      "_react.production-C3KWEWEP.js"
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__1__H_A_I__hostAutoInit__H_A_I__.js": {
-    "file": "assets/hostInit-BkA9ooHQ.js",
+    "file": "assets/hostInit-1AEZ8w_G.js",
     "name": "hostInit",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__1__H_A_I__hostAutoInit__H_A_I__.js",
     "imports": [
-      "_helpers-D1GfyoCA.js",
-      "_vite-preload-helper-DVTsklIy.js"
+      "_helpers-BlWdLsvy.js",
+      "_vite-preload-helper-DBu70wCt.js"
     ],
     "dynamicImports": [
       "virtual:mf-REMOTE_ENTRY_ID:__mfe_internal__DevicesWidgetScenesSet__customDevices_js",
@@ -287,11 +287,11 @@
     ]
   },
   "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__1__P_S__pendingShares__P_S__.js": {
-    "file": "assets/pendingShares-C_bggQd0.js",
+    "file": "assets/pendingShares-1H7QsGjb.js",
     "name": "pendingShares",
     "src": "virtual:mf:__mfe_internal__DevicesWidgetScenesSet__mf_owner__1__P_S__pendingShares__P_S__.js",
     "imports": [
-      "_vite-preload-helper-DVTsklIy.js"
+      "_vite-preload-helper-DBu70wCt.js"
     ],
     "dynamicImports": [
       "virtual:mf-localSharedImportMap:__mfe_internal__DevicesWidgetScenesSet__mf_owner__1"
