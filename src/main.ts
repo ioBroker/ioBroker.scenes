@@ -107,6 +107,8 @@ export class ScenesAdapter extends Adapter {
             name: 'scenes',
             strictObjectChecks: false, // because existing scenes have type 'boolean'. But it can have value 'uncertain'
             unload: cb => {
+                // in the compact mode the process goes on, so no schedule and no delayed command may run anymore
+                this.stopTimers();
                 Object.keys(this.scenesTimeout).forEach(
                     id => this.scenesTimeout[id] && clearTimeout(this.scenesTimeout[id]),
                 );
@@ -585,10 +587,8 @@ export class ScenesAdapter extends Adapter {
         }
     }
 
-    restartAdapter(): void {
-        this.log.info('restartAdapter');
-
-        // stop all timers
+    /** Stops the checks of the scenes, the delayed commands and the schedules */
+    stopTimers(): void {
         Object.keys(this.checkTimers).forEach(id => this.checkTimers[id] && clearTimeout(this.checkTimers[id]));
         this.checkTimers = {};
 
@@ -596,6 +596,13 @@ export class ScenesAdapter extends Adapter {
         this.timers = {};
 
         Object.keys(this.cronTasks).forEach(id => this.cronTasks[id]?.cancel());
+        this.cronTasks = {};
+    }
+
+    restartAdapter(): void {
+        this.log.info('restartAdapter');
+
+        this.stopTimers();
 
         if (!this.subscription) {
             this.unsubscribeForeignStates('*');
@@ -610,10 +617,7 @@ export class ScenesAdapter extends Adapter {
         this.triggers = {};
         this.triggerValues = {};
         this.activations = {};
-        this.timers = {};
         this.tIndex = 1;
-        this.checkTimers = {};
-        this.cronTasks = {};
 
         this.loading = this.main().catch(e => this.log.error(`Cannot restart adapter: ${e}`));
     }
