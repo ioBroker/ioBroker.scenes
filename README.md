@@ -206,7 +206,13 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
+* (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
 * (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, only the master activates scenes
+
+### 5.6.3 (2026-12-31)
+* (@GermanBluefox) Reports to the system health of admin: scenes switched off by the loop protection, schedules and trigger conditions that do not work, members from rooms and functions that find no states
+* (@GermanBluefox) A member with a deleted room or function no longer stops the adapter at its start
 
 ### 5.6.2 (2026-12-29)
 * (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
@@ -224,10 +230,6 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
 * (@lizardking) A failed write to a scene member (e.g. an alias without a target) is logged as a warning and does not crash the adapter anymore (#387)
 * (@GermanBluefox) Updated packages (`@iobroker/testing` 6.3.4, `@iobroker/legacy-testing` 4.0.2, `@iobroker/type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8 in the web component)
 * (@GermanBluefox) Dependabot also watches `src-webcomponents`
-
-### 5.4.0 (2026-11-19)
-* (@GermanBluefox) Added the message "help": a description of all messages and of the scene states for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
-* (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
