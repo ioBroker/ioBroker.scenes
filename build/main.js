@@ -132,6 +132,8 @@ class ScenesAdapter extends adapter_core_1.Adapter {
             name: 'scenes',
             strictObjectChecks: false, // because existing scenes have type 'boolean'. But it can have value 'uncertain'
             unload: cb => {
+                // in the compact mode the process goes on, so no schedule and no delayed command may run anymore
+                this.stopTimers();
                 Object.keys(this.scenesTimeout).forEach(id => this.scenesTimeout[id] && clearTimeout(this.scenesTimeout[id]));
                 this.scenesTimeout = {};
                 cb && cb();
@@ -139,6 +141,8 @@ class ScenesAdapter extends adapter_core_1.Adapter {
             stateChange: (id, state) => this.onStateChange(id, state),
             objectChange: (id, obj) => this.onObjectChange(id, obj),
             ready: async () => {
+                // On the slave of a redundant pair everything is loaded, but only the master activates scenes
+                await this.redundancy?.whenActive?.();
                 this.loading = this.main();
                 await this.loading;
                 // before the subscription, so that the cleaned objects do not restart the scenes
@@ -593,14 +597,18 @@ class ScenesAdapter extends adapter_core_1.Adapter {
             throw new Error(obj ? 'Scene has no members' : 'Scene not found');
         }
     }
-    restartAdapter() {
-        this.log.info('restartAdapter');
-        // stop all timers
+    /** Stops the checks of the scenes, the delayed commands and the schedules */
+    stopTimers() {
         Object.keys(this.checkTimers).forEach(id => this.checkTimers[id] && clearTimeout(this.checkTimers[id]));
         this.checkTimers = {};
         Object.keys(this.timers).forEach(id => this.timers[id].forEach(tt => tt?.timer && clearTimeout(tt.timer)));
         this.timers = {};
         Object.keys(this.cronTasks).forEach(id => this.cronTasks[id]?.cancel());
+        this.cronTasks = {};
+    }
+    restartAdapter() {
+        this.log.info('restartAdapter');
+        this.stopTimers();
         if (!this.subscription) {
             this.unsubscribeForeignStates('*');
         }
@@ -615,10 +623,7 @@ class ScenesAdapter extends adapter_core_1.Adapter {
         this.triggers = {};
         this.triggerValues = {};
         this.activations = {};
-        this.timers = {};
         this.tIndex = 1;
-        this.checkTimers = {};
-        this.cronTasks = {};
         this.loading = this.main().catch(e => this.log.error(`Cannot restart adapter: ${e}`));
     }
     // Check if actual states are exactly as desired in the scene

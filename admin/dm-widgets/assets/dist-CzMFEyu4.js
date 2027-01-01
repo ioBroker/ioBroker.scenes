@@ -1,1 +1,0 @@
-import{a,i,o,r,t}from"./utils-Ck2p7QBb.js";var e=null;function n(a){var n;let s=t(a.name,a.version),c={...a,id:a.id||``};return s?(s.initOptions(c),e||=s,s):e=(n=new((i())||r)({id:`${c.name}@${c.version||Date.now()}`,...c}),o(n),n)}a(r);export{n as t};

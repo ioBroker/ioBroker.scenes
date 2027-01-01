@@ -216,7 +216,7 @@ class SceneForm extends React.Component<SceneFormProps, SceneFormState> {
                 label: `${value as string}`,
             }));
         } else if (typeof states === 'object') {
-            result = Object.keys(states as Record<string, string>).map(value => ({
+            result = Object.keys(states).map(value => ({
                 value,
                 label: `${(states as Record<string, string>)[value]}`,
             }));

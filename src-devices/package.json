@@ -11,7 +11,7 @@
         "@emotion/styled": "^11.14.1",
         "@iobroker/dm-utils": "^3.3.0",
         "@iobroker/dm-widgets": "^2.0.1",
-        "@iobroker/gui-components": "^10.8.6",
+        "@iobroker/gui-components": "^10.8.7",
         "@iobroker/json-config": "^10.1.29",
         "@module-federation/runtime": "^2.9.7",
         "@module-federation/vite": "^1.26.3",

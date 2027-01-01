@@ -350,3 +350,22 @@ describe('Filter enum members by name (issue #457)', function () {
         assert.deepEqual(await getMemberIds('left('), Object.keys(objects));
     });
 });
+
+describe('Stop of the instance', function () {
+    it('stops the schedules, the delayed commands and the checks', function (done) {
+        const adapter = createAdapter();
+        const ran = [];
+        const timer = setTimeout(() => ran.push('delay'), 20);
+        adapter.timers['test.0.state'] = [{ timer, tIndex: 1, sceneId: 'scene.0.a' }];
+        adapter.checkTimers['scene.0.a'] = setTimeout(() => ran.push('check'), 20);
+        adapter.scenesTimeout['scene.0.a_1'] = setTimeout(() => ran.push('burst'), 20);
+        adapter.cronTasks['scene.0.a_true'] = { cancel: () => ran.push('cancelled') };
+        adapter.cronTasks['scene.0.b_true'] = null;
+        adapter.handlers.unload(() =>
+            setTimeout(() => {
+                assert.deepEqual(ran, ['cancelled']);
+                done();
+            }, 60),
+        );
+    });
+});

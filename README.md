@@ -208,6 +208,9 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
 * (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
+* (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, only the master activates scenes
+* (@GermanBluefox) Fixed: in the compact mode, the schedules and the delayed commands of a stopped instance went on
+* (@ioBrokerTranslator, @GermanBluefox) Corrected the translations of the admin page
 
 ### 5.6.3 (2026-12-31)
 * (@GermanBluefox) Reports to the system health of admin: scenes switched off by the loop protection, schedules and trigger conditions that do not work, members from rooms and functions that find no states

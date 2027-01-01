@@ -82,7 +82,7 @@ Scene IDs follow the pattern `scene.<instance>.<path>.<name>`. Configuration is 
 
 ## Testing
 
-Tests use Mocha + `@iobroker/legacy-testing` which spins up a real js-controller instance. Tests are integration-level (adapter startup, message handling). Test files are plain JS in `test/`.
+Tests use Mocha + `@iobroker/testing`. `npm run test:integration` (`test/integration.js`) runs the adapter with a real js-controller and activates a scene, `npm run test:unit` runs the built backend (`build/main.js`) without a controller, `npm run test:package` checks the package files. Test files are plain JS in `test/`.
 
 ## Linting
 
