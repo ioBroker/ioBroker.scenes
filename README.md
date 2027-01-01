@@ -205,7 +205,7 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.7.0 (2027-01-01)
 * (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
 * (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
 * (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds, only the master activates scenes
@@ -227,18 +227,12 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
 * (@GermanBluefox) Added the direction of the tolerance: above and below (default), only above or only below the setpoint (#334)
 * (@GermanBluefox) Added the option "Toggle TRUE/FALSE" for the trigger of TRUE: every trigger switches the scene to the opposite value, e.g. for a button that sends only one value (#388)
 
-### 5.5.0 (2026-12-05)
-* (@GermanBluefox) Added the option to reverse the order and the delays of the members, when the scene is set to FALSE (#446)
-* (@lizardking) A failed write to a scene member (e.g. an alias without a target) is logged as a warning and does not crash the adapter anymore (#387)
-* (@GermanBluefox) Updated packages (`@iobroker/testing` 6.3.4, `@iobroker/legacy-testing` 4.0.2, `@iobroker/type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8 in the web component)
-* (@GermanBluefox) Dependabot also watches `src-webcomponents`
-
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
 ## License
 The MIT License (MIT)
 
-Copyright (c) 2015-2026, Bluefox (dogafox@gmail.com)
+Copyright (c) 2015-2027, Bluefox (dogafox@gmail.com)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
