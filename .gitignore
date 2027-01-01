@@ -8,3 +8,6 @@ admin/i18n/*/flat.txt
 .commitinfo
 # web components: the sources are built with vite and the result in admin/webcomponents/ is committed
 /src-webcomponents/build/
+# devices widget: the result in admin/dm-widgets/ is committed
+/src-devices/build/
+/src-devices/.__mf__temp/
