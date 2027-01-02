@@ -235,13 +235,13 @@ describe('Findings for the system health of admin', function () {
                         'unsupportedCondition',
                         'error',
                         'scene.0.bad',
-                        'The trigger uses the condition "=~", which the adapter does not know: the trigger never activates the scene',
+                        'The trigger uses the condition "=~", which the adapter does not know: the trigger never fires',
                     ],
                     [
                         'unsupportedCondition',
                         'error',
                         'scene.0.group',
-                        'The trigger uses the condition "null" (FALSE), which the adapter does not know: the trigger never activates the scene',
+                        'The trigger uses the condition "null" (FALSE), which the adapter does not know: the trigger never fires',
                     ],
                 ],
             );
@@ -262,14 +262,14 @@ describe('Findings for the system health of admin', function () {
                         'warning',
                         'scene.0.one',
                         'Member 2 takes its states from rooms and functions, but finds none to switch: it does nothing',
-                        'Mitglied 2 nimmt seine Datenpunkte aus Räumen und Funktionen, findet aber keine zum Schalten: es bewirkt nichts',
+                        'Mitglied 2 nimmt seine Zustände aus Räumen und Funktionen, findet aber keine zum Schalten: es bewirkt nichts',
                     ],
                     [
                         'enumMemberEmpty',
                         'warning',
                         'scene.0.many',
                         'Members 1, 5 take their states from rooms and functions, but find none to switch: they do nothing',
-                        'Die Mitglieder 1, 5 nehmen ihre Datenpunkte aus Räumen und Funktionen, finden aber keine zum Schalten: sie bewirken nichts',
+                        'Die Mitglieder 1, 5 nehmen ihre Zustände aus Räumen und Funktionen, finden aber keine zum Schalten: sie bewirken nichts',
                     ],
                 ],
             );
@@ -425,7 +425,7 @@ describe('Findings for the system health of admin', function () {
                     [
                         'unsupportedCondition',
                         'scene.0.condition',
-                        'The trigger uses the condition "~", which the adapter does not know: the trigger never activates the scene',
+                        'The trigger uses the condition "~", which the adapter does not know: the trigger never fires',
                     ],
                     [
                         'enumMemberEmpty',

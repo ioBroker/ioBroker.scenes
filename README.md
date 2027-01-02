@@ -19,7 +19,7 @@ This adapter can create three types of scenes:
 - **virtual groups**
 
 ## Scenes
-**Scenes** will be created if setting "set on false" are not used. 
+**Scenes** are created if the setting "Set value if false" is not used. 
 Every scene can be configured individually, so you can have **scenes** and **groups** in one instance of adapter.
 The **scene** is just a list of states id and values, that these states must have by activation of the scene. E.g., we have created on the scene `scene.allLightInBath`:
 
@@ -30,7 +30,7 @@ The **scene** is just a list of states id and values, that these states must hav
 ```
 
 To activate the scene, we must set `scene.allLightInBath` to true (e.g., over a script or vis). Then both states will be set to desired values, to `true`. 
-The value of `scene.allLightInBath` will be `true` too. If we manually switch to the top light, the value of the `scene.allLightInBath` will go to `false`.
+The value of `scene.allLightInBath` will be `true` too. If we manually switch off the top light, the value of `scene.allLightInBath` goes to `false`.
 And again to `true` if we will manually switch the light on.
 
 Let's add to the **scene** the fan:
@@ -43,7 +43,7 @@ Let's add to the **scene** the fan:
   |- hm-rpc.0.FAN.STATE          - false (delay 60000ms)
 ```
 
-In this case, the fan will be switched on ba activation of the **scene** and will be switched off in one minute. 
+In this case, the fan will be switched on at activation of the **scene** and will be switched off in one minute. 
 After the fan will be switched off the value of `scene.allLightInBath` will go to `false`, because not all states are equal to desired values. 
 States with delay are not participated in calculations.
 
@@ -115,12 +115,13 @@ By writing 40% into a virtual group, all shutters will be set to 40%.
 
 Additionally, you can define the behavior for which value should be taken for the group if not all states of the group have the same value.
 
-You can provide the following aggregations (available only in advanced mode):
+You can select the following aggregations (only shown when "Easy mode" is off):
 - `uncertain` - (default) - the value of the group will have text `uncertain`.
 - `any` - first non-zero value of all states in a group.
 - `min` - minimal value of all states in a group.
 - `max` - maximal value of all states in a group.
 - `avg` - average value of all states in a group.
+- `sum` - sum of the values of all states in a group.
 
 ## Members from categories (rooms and functions)
 Instead of single states, you can add all devices of a room and/or a function as one member of a scene.
@@ -140,7 +141,7 @@ sendTo(
         'scene.0.SCENE_ID', // scene ID 
         isForTrue: true     // true if actual values must be saved for `true` state and `false` if for false 
     }, 
-    result => result.err && console.error(result.error) // optional
+    result => result.error && console.error(result.error) // optional
 );
 ```
 The adapter will read all actual values for IDs defined in this scene and save it as configured ones.
@@ -152,21 +153,21 @@ sendTo(
     'scenes.0', 
     'enable', 
     'scene.0.SCENE_ID', 
-    result => result.err && console.error(result.error) // optional
+    result => result.error && console.error(result.error) // optional
 );
 // disable
 sendTo(
     'scenes.0', 
     'disable', 
     'scene.0.SCENE_ID', 
-    result => result.err && console.error(result.error) // optional
+    result => result.error && console.error(result.error) // optional
 );
 // or
 sendTo(
     'scenes.0', 
     'disable', // 'enable' to enable
     {sceneId: 'scene.0.SCENE_ID'}, 
-    result => result.err && console.error(result.error) // optional
+    result => result.error && console.error(result.error) // optional
 );
 ```
 
@@ -205,6 +206,9 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@Apollon77) Revised all texts and the translations
+
 ### 5.7.0 (2027-01-01)
 * (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
 * (@GermanBluefox) Adapter requires node.js >= 22.22.2 now

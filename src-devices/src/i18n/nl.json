@@ -1,13 +1,13 @@
 {
-    "sc_Scene": "Scene",
-    "sc_Scene state": "Scene state",
-    "sc_Name": "Name",
-    "sc_Icon": "Icon",
-    "sc_Active icon": "Active icon",
-    "sc_Confirmation": "Confirmation",
-    "sc_No confirmation": "None",
-    "sc_Confirm dialog": "Confirm dialog",
-    "sc_PIN code": "PIN code",
-    "sc_Confirmation text": "Confirmation text",
-    "sc_PIN": "PIN"
+    "sc_Scene": "Scène",
+    "sc_Scene state": "Scènetoestand",
+    "sc_Name": "Naam",
+    "sc_Icon": "Pictogram",
+    "sc_Active icon": "Actief pictogram",
+    "sc_Confirmation": "Bevestiging",
+    "sc_No confirmation": "Geen bevestiging",
+    "sc_Confirm dialog": "Bevestigingsdialoog",
+    "sc_PIN code": "Pincode",
+    "sc_Confirmation text": "Bevestigingstekst",
+    "sc_PIN": "Pincode"
 }

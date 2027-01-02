@@ -1,13 +1,13 @@
 {
-    "sc_Scene": "Scene",
-    "sc_Scene state": "Scene state",
-    "sc_Name": "Name",
-    "sc_Icon": "Icon",
-    "sc_Active icon": "Active icon",
-    "sc_Confirmation": "Confirmation",
-    "sc_No confirmation": "None",
-    "sc_Confirm dialog": "Confirm dialog",
-    "sc_PIN code": "PIN code",
-    "sc_Confirmation text": "Confirmation text",
-    "sc_PIN": "PIN"
+    "sc_Scene": "Сцена",
+    "sc_Scene state": "Состояние сцены",
+    "sc_Name": "Имя",
+    "sc_Icon": "Иконка",
+    "sc_Active icon": "Активная иконка",
+    "sc_Confirmation": "Подтверждение",
+    "sc_No confirmation": "Без подтверждения",
+    "sc_Confirm dialog": "Диалог подтверждения",
+    "sc_PIN code": "PIN-код",
+    "sc_Confirmation text": "Текст подтверждения",
+    "sc_PIN": "PIN-код"
 }

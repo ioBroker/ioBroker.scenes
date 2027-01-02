@@ -1,11 +1,11 @@
 {
     "sc_Scene": "Szene",
-    "sc_Scene state": "Szenen-State",
+    "sc_Scene state": "Szenenzustand",
     "sc_Name": "Name",
     "sc_Icon": "Icon",
     "sc_Active icon": "Aktives Icon",
     "sc_Confirmation": "Bestätigung",
-    "sc_No confirmation": "Keine",
+    "sc_No confirmation": "Keine Bestätigung",
     "sc_Confirm dialog": "Bestätigungsdialog",
     "sc_PIN code": "PIN-Code",
     "sc_Confirmation text": "Bestätigungstext",

@@ -1,13 +1,13 @@
 {
-    "sc_Scene": "Scene",
-    "sc_Scene state": "Scene state",
-    "sc_Name": "Name",
-    "sc_Icon": "Icon",
-    "sc_Active icon": "Active icon",
-    "sc_Confirmation": "Confirmation",
-    "sc_No confirmation": "None",
-    "sc_Confirm dialog": "Confirm dialog",
-    "sc_PIN code": "PIN code",
-    "sc_Confirmation text": "Confirmation text",
+    "sc_Scene": "Scena",
+    "sc_Scene state": "Stato della scena",
+    "sc_Name": "Nome",
+    "sc_Icon": "Icona",
+    "sc_Active icon": "Icona attiva",
+    "sc_Confirmation": "Conferma",
+    "sc_No confirmation": "Nessuna conferma",
+    "sc_Confirm dialog": "Finestra di conferma",
+    "sc_PIN code": "Codice PIN",
+    "sc_Confirmation text": "Testo di conferma",
     "sc_PIN": "PIN"
 }
