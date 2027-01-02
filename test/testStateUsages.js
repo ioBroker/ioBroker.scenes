@@ -136,7 +136,7 @@ describe('getStateUsages', function () {
                 ],
                 lang: 'de',
             });
-            assert.deepEqual(usage.where, ['Bath', 'Lights', 'Szene "Alle Lichter"', 'Mitglied 1 (Ceiling)']);
+            assert.deepEqual(usage.where, ['Bath', 'Lights', 'Szene „Alle Lichter“', 'Mitglied 1 (Ceiling)']);
             assert.equal(usage.link, '#tab-scenes/scene.0.Bath.Lights.all%23on');
             assert.equal(usage.objectId, 'scene.0.Bath.Lights.all#on');
         });
@@ -351,11 +351,11 @@ describe('getStateUsages', function () {
             assert.deepEqual(
                 collectSceneUsages({ scenes, lang: 'de' }).map(u => u.where),
                 [
-                    ['Gruppe "g"', 'Mitglied 1'],
-                    ['Gruppe "g"', 'Mitglied 1', 'Sollwert für TRUE'],
-                    ['Gruppe "g"', 'Auslöser für TRUE'],
-                    ['Gruppe "g"', 'Auslöser für FALSE'],
-                    ['Virtuelle Gruppe "vg"', 'Mitglied 1'],
+                    ['Gruppe „g“', 'Mitglied 1'],
+                    ['Gruppe „g“', 'Mitglied 1', 'Sollwert für TRUE'],
+                    ['Gruppe „g“', 'Trigger für TRUE'],
+                    ['Gruppe „g“', 'Trigger für FALSE'],
+                    ['Virtuelle Gruppe „vg“', 'Mitglied 1'],
                 ],
             );
             assert.deepEqual(
@@ -374,7 +374,7 @@ describe('getStateUsages', function () {
                 ],
                 lang: 'de',
             }).map(u => u.where[0]);
-            assert.deepEqual(names, ['Szene "Abend"', 'Szene "Morning"', 'Szene "c"']);
+            assert.deepEqual(names, ['Szene „Abend“', 'Szene „Morning“', 'Szene „c“']);
         });
 
         it('copes with broken scene objects', function () {
@@ -523,8 +523,8 @@ describe('getStateUsages', function () {
             assert.deepEqual(
                 message.usages.map(u => [u.objectId, u.where.join(' / ')]),
                 [
-                    ['scene.0.kitchen', 'Szene "kitchen" / Mitglied 3'],
-                    ['scene.0.disabled', 'Szene "disabled" / Mitglied 1'],
+                    ['scene.0.kitchen', 'Szene „kitchen“ / Mitglied 3'],
+                    ['scene.0.disabled', 'Szene „disabled“ / Mitglied 1'],
                 ],
             );
         });

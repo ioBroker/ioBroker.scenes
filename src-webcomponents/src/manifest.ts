@@ -39,11 +39,11 @@ const SCENE: WebComponentText = {
 
 const SCENE_HELP: WebComponentText = {
     en: 'The state of the scene: scene.0.<name>',
-    de: 'Der Datenpunkt der Szene: scene.0.<Name>',
+    de: 'Der Zustand der Szene: scene.0.<Name>',
     ru: 'Состояние сцены: scene.0.<имя>',
     pt: 'O estado da cena: scene.0.<nome>',
-    nl: 'De status van de scène: scene.0.<naam>',
-    fr: "L'état de la scène : scene.0.<nom>",
+    nl: 'De toestand van de scène: scene.0.<naam>',
+    fr: "L'état de la scène : scene.0.<nom>",
     it: 'Lo stato della scena: scene.0.<nome>',
     es: 'El estado de la escena: scene.0.<nombre>',
     pl: 'Stan sceny: scene.0.<nazwa>',
@@ -54,7 +54,7 @@ const SCENE_HELP: WebComponentText = {
 const NAME: WebComponentText = {
     en: 'Name',
     de: 'Name',
-    ru: 'Название',
+    ru: 'Имя',
     pt: 'Nome',
     nl: 'Naam',
     fr: 'Nom',
@@ -68,7 +68,7 @@ const NAME: WebComponentText = {
 const NAME_HELP: WebComponentText = {
     en: 'Instead of the name of the scene',
     de: 'Statt des Namens der Szene',
-    ru: 'Вместо названия сцены',
+    ru: 'Вместо имени сцены',
     pt: 'Em vez do nome da cena',
     nl: 'In plaats van de naam van de scène',
     fr: 'À la place du nom de la scène',
@@ -76,63 +76,63 @@ const NAME_HELP: WebComponentText = {
     es: 'En lugar del nombre de la escena',
     pl: 'Zamiast nazwy sceny',
     uk: 'Замість назви сцени',
-    'zh-cn': '代替场景的名称',
+    'zh-cn': '代替场景名称',
 };
 
 const ICON: WebComponentText = {
     en: 'Icon',
     de: 'Icon',
-    ru: 'Значок',
+    ru: 'Иконка',
     pt: 'Ícone',
     nl: 'Pictogram',
     fr: 'Icône',
     it: 'Icona',
     es: 'Icono',
     pl: 'Ikona',
-    uk: 'Значок',
+    uk: 'Іконка',
     'zh-cn': '图标',
 };
 
 const ICON_HELP: WebComponentText = {
     en: 'URL of an image, e.g. /vis.0/main/img/scene.png; empty: the built-in symbol',
     de: 'URL eines Bildes, z. B. /vis.0/main/img/scene.png; leer: das eingebaute Symbol',
-    ru: 'URL изображения, например /vis.0/main/img/scene.png; пусто: встроенный символ',
-    pt: 'URL de uma imagem, p. ex. /vis.0/main/img/scene.png; vazio: o símbolo integrado',
+    ru: 'URL изображения, например /vis.0/main/img/scene.png; пусто: встроенный значок',
+    pt: 'URL de uma imagem, por ex. /vis.0/main/img/scene.png; vazio: o símbolo integrado',
     nl: 'URL van een afbeelding, bijv. /vis.0/main/img/scene.png; leeg: het ingebouwde symbool',
-    fr: "URL d'une image, p. ex. /vis.0/main/img/scene.png ; vide : le symbole intégré",
+    fr: "URL d'une image, p. ex. /vis.0/main/img/scene.png ; vide : le symbole intégré",
     it: "URL di un'immagine, ad es. /vis.0/main/img/scene.png; vuoto: il simbolo integrato",
     es: 'URL de una imagen, p. ej. /vis.0/main/img/scene.png; vacío: el símbolo integrado',
     pl: 'URL obrazu, np. /vis.0/main/img/scene.png; puste: wbudowany symbol',
-    uk: 'URL зображення, наприклад /vis.0/main/img/scene.png; порожньо: вбудований символ',
-    'zh-cn': '图片的 URL，例如 /vis.0/main/img/scene.png；为空时使用内置符号',
+    uk: 'URL зображення, напр. /vis.0/main/img/scene.png; порожньо: вбудований значок',
+    'zh-cn': '图片 URL，例如 /vis.0/main/img/scene.png；留空：使用内置图标',
 };
 
 const ICON_ACTIVE: WebComponentText = {
     en: 'Active icon',
     de: 'Aktives Icon',
-    ru: 'Значок активной сцены',
+    ru: 'Активная иконка',
     pt: 'Ícone ativo',
     nl: 'Actief pictogram',
     fr: 'Icône active',
     it: 'Icona attiva',
     es: 'Icono activo',
-    pl: 'Ikona aktywna',
-    uk: 'Значок активної сцени',
+    pl: 'Aktywna ikona',
+    uk: 'Активна іконка',
     'zh-cn': '激活时的图标',
 };
 
 const ICON_ACTIVE_HELP: WebComponentText = {
     en: 'While the scene is active; empty: the icon',
     de: 'Solange die Szene aktiv ist; leer: das Icon',
-    ru: 'Пока сцена активна; пусто: обычный значок',
-    pt: 'Enquanto a cena está ativa; vazio: o ícone',
+    ru: 'Пока сцена активна; пусто: иконка',
+    pt: 'Enquanto a cena estiver ativa; vazio: o ícone',
     nl: 'Zolang de scène actief is; leeg: het pictogram',
-    fr: "Tant que la scène est active ; vide : l'icône",
+    fr: "Tant que la scène est active ; vide : l'icône",
     it: "Finché la scena è attiva; vuoto: l'icona",
     es: 'Mientras la escena está activa; vacío: el icono',
     pl: 'Gdy scena jest aktywna; puste: ikona',
-    uk: 'Поки сцена активна; порожньо: звичайний значок',
-    'zh-cn': '场景激活时使用；为空时使用图标',
+    uk: 'Поки сцена активна; порожньо: іконка',
+    'zh-cn': '场景激活时使用；留空：使用图标',
 };
 
 const COLOR: WebComponentText = {
@@ -152,15 +152,15 @@ const COLOR: WebComponentText = {
 const COLOR_HELP: WebComponentText = {
     en: 'Empty: the success color of the theme',
     de: 'Leer: die Erfolgsfarbe des Themes',
-    ru: 'Пусто: цвет успеха из темы',
+    ru: 'Пусто: цвет успеха темы',
     pt: 'Vazio: a cor de sucesso do tema',
     nl: 'Leeg: de succeskleur van het thema',
-    fr: 'Vide : la couleur de succès du thème',
+    fr: 'Vide : la couleur de succès du thème',
     it: 'Vuoto: il colore di successo del tema',
     es: 'Vacío: el color de éxito del tema',
     pl: 'Puste: kolor sukcesu motywu',
-    uk: 'Порожньо: колір успіху з теми',
-    'zh-cn': '为空时使用主题的成功色',
+    uk: 'Порожньо: колір успіху теми',
+    'zh-cn': '留空：使用主题的成功色',
 };
 
 const CONFIRM: WebComponentText = {
@@ -178,17 +178,17 @@ const CONFIRM: WebComponentText = {
 };
 
 const CONFIRM_NONE: WebComponentText = {
-    en: 'None',
-    de: 'Keine',
-    ru: 'Нет',
-    pt: 'Nenhuma',
-    nl: 'Geen',
-    fr: 'Aucune',
-    it: 'Nessuna',
-    es: 'Ninguna',
-    pl: 'Brak',
-    uk: 'Немає',
-    'zh-cn': '无',
+    en: 'No confirmation',
+    de: 'Keine Bestätigung',
+    ru: 'Без подтверждения',
+    pt: 'Sem confirmação',
+    nl: 'Geen bevestiging',
+    fr: 'Sans confirmation',
+    it: 'Nessuna conferma',
+    es: 'Sin confirmación',
+    pl: 'Bez potwierdzenia',
+    uk: 'Без підтвердження',
+    'zh-cn': '无需确认',
 };
 
 const CONFIRM_DIALOG: WebComponentText = {
@@ -197,7 +197,7 @@ const CONFIRM_DIALOG: WebComponentText = {
     ru: 'Диалог подтверждения',
     pt: 'Diálogo de confirmação',
     nl: 'Bevestigingsdialoog',
-    fr: 'Boîte de confirmation',
+    fr: 'Dialogue de confirmation',
     it: 'Finestra di conferma',
     es: 'Diálogo de confirmación',
     pl: 'Okno potwierdzenia',
@@ -239,12 +239,12 @@ const CONFIRM_TEXT_HELP: WebComponentText = {
     ru: 'Пусто: стандартный вопрос',
     pt: 'Vazio: a pergunta padrão',
     nl: 'Leeg: de standaardvraag',
-    fr: 'Vide : la question standard',
+    fr: 'Vide : la question standard',
     it: 'Vuoto: la domanda standard',
     es: 'Vacío: la pregunta estándar',
     pl: 'Puste: standardowe pytanie',
     uk: 'Порожньо: стандартне питання',
-    'zh-cn': '为空时使用默认问题',
+    'zh-cn': '留空：使用默认问题',
 };
 
 const PIN: WebComponentText = {
@@ -258,7 +258,7 @@ const PIN: WebComponentText = {
     es: 'PIN',
     pl: 'PIN',
     uk: 'PIN-код',
-    'zh-cn': 'PIN 码',
+    'zh-cn': 'PIN',
 };
 
 /**
